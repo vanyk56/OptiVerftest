@@ -28,7 +28,13 @@ public class App : Application
                 TrayIcon.SetIcons(this, new() { tray });
                 desktop.Exit += (_, _) => tray.Dispose();
             }
-            window.Opened += async (_, _) => { await window.Start(); window.FirstVisit(); };
+            window.Opacity = 0;
+            window.Opened += async (_, _) =>
+            {
+                var startup = window.Start();
+                window.Opacity = 1;
+                await startup;
+            };
         }
         base.OnFrameworkInitializationCompleted();
     }

@@ -17,5 +17,5 @@ PASS plan --profile rust-competitive
 PASS apply --pack debloat --yes
 PASS apply --profile rust --yes
 PASS --safe-reset --yes
-PASS measure --a TESTDIR/A --b TESTDIR/B --out TESTDIR
+PASS measure --a <temp>/A --b <temp>/B --out <temp>
 PASS CLI sandbox
