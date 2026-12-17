@@ -1,0 +1,469 @@
+{
+ "cleanup": [
+  {
+   "name": "PrivacyTracesClean",
+   "description": "PrivacyTracesCleanDesc",
+   "type": "Registry",
+   "header": "CleanUpHeaderPrivacy",
+   "isPRO": true,
+   "iconPath": "History",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "UWPLeftOvers",
+   "description": "UWPLeftOversDesc",
+   "type": "UwpLeftovers",
+   "header": "CleanUpHeaderApplications",
+   "isPRO": true,
+   "iconPath": "ApplicationOutline",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "DisconnectedDevices",
+   "description": "DisconnectedDevicesDesc",
+   "type": "DisconnectedDevices",
+   "header": "CleanUpHeaderDevices",
+   "isPRO": false,
+   "iconPath": "Devices",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "TempFiles",
+   "type": "Files",
+   "header": "CleanUpHeaderWindows",
+   "iconPath": "DeleteClockOutline",
+   "description": "TempFilesDesc",
+   "isPRO": false,
+   "paths": [
+    "%TEMP%",
+    "C:\\Windows\\Temp",
+    "C:\\Windows\\ServiceProfiles\\NetworkService\\AppData\\Local\\Temp"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "minAgeDays": 1,
+   "excludePatterns": [
+    "%TEMP%\\BoosterX\\*"
+   ],
+   "deleteEmptyDirectories": true,
+   "riskLevel": "Low",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "ThumbnailCache",
+   "type": "Files",
+   "header": "CleanUpHeaderWindows",
+   "description": "ThumbnailCacheDesc",
+   "isPRO": false,
+   "paths": [
+    "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer"
+   ],
+   "includeInsideFolders": false,
+   "searchPattern": "thumbcache_*.db|iconcache_*.db",
+   "iconPath": "FolderClockOutline",
+   "riskLevel": "Low",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "WindowsUpdateCache",
+   "type": "Files",
+   "header": "CleanUpHeaderWindows",
+   "description": "WindowsUpdateCacheDesc",
+   "paths": [
+    "%WINDIR%\\SoftwareDistribution\\Download"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "operation": "WindowsUpdateCache",
+   "requiredServices": [
+    "wuauserv",
+    "bits",
+    "dosvc"
+   ],
+   "serviceMode": "Stopped",
+   "deleteEmptyDirectories": true,
+   "riskLevel": "Medium",
+   "iconPath": "Update",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "DeliveryOptimizationFiles",
+   "type": "Files",
+   "header": "CleanUpHeaderWindows",
+   "description": "DeliveryOptimizationFilesDesc",
+   "isPRO": false,
+   "paths": [
+    "%WINDIR%\\ServiceProfiles\\NetworkService\\AppData\\Local\\Microsoft\\Windows\\DeliveryOptimization\\Cache",
+    "%WINDIR%\\ServiceProfiles\\NetworkService\\AppData\\Local\\Microsoft\\Windows\\DeliveryOptimization\\Logs"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "operation": "DeliveryOptimizationCache",
+   "requiredServices": [
+    "DoSvc"
+   ],
+   "serviceMode": "Running",
+   "deleteEmptyDirectories": true,
+   "riskLevel": "Low",
+   "minimumWindowsBuild": 10240,
+   "iconPath": "DownloadBoxOutline",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "SavedUwpFiles",
+   "type": "Files",
+   "header": "CleanUpHeaderWindows",
+   "description": "SavedUwpFilesDesc",
+   "isPRO": true,
+   "paths": [
+    "%ProgramFiles%\\WindowsApps\\Deleted",
+    "%ProgramFiles%\\WindowsApps\\DeletedAllUserPackages"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "deleteEmptyDirectories": true,
+   "riskLevel": "Medium",
+   "iconPath": "ApplicationOutline",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "SetupLogFiles",
+   "type": "Files",
+   "header": "CleanUpHeaderWindows",
+   "description": "SetupLogFilesDesc",
+   "isPRO": false,
+   "paths": [
+    "%WINDIR%\\Panther",
+    "%WINDIR%\\Logs\\MoSetup",
+    "%WINDIR%\\setuplog.txt",
+    "%WINDIR%\\winnt32.log"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*.log|*.etl|*.old|setuplog.txt|winnt32.log",
+   "minAgeDays": 14,
+   "riskLevel": "Low",
+   "iconPath": "ApplicationSettingsOutline",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "WindowsDefenderLogs",
+   "type": "Files",
+   "header": "CleanUpHeaderWindows",
+   "description": "WindowsDefenderLogsDesc",
+   "isPRO": false,
+   "paths": [
+    "%ProgramData%\\Microsoft\\Windows Defender\\Support",
+    "%ProgramData%\\Microsoft\\Windows Defender\\LocalCopy"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*.log|*.etl|*.tmp",
+   "minAgeDays": 7,
+   "deleteEmptyDirectories": true,
+   "riskLevel": "Low",
+   "iconPath": "ShieldRefreshOutline",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "WindowsErrorReports",
+   "type": "Files",
+   "header": "CleanUpHeaderWindows",
+   "description": "WindowsErrorReportsDesc",
+   "isPRO": false,
+   "paths": [
+    "%LOCALAPPDATA%\\CrashDumps",
+    "%ProgramData%\\Microsoft\\Windows\\WER\\ReportArchive",
+    "%ProgramData%\\Microsoft\\Windows\\WER\\ReportQueue",
+    "%ProgramData%\\Microsoft\\Windows\\WER\\Temp",
+    "%WINDIR%\\LiveKernelReports",
+    "%WINDIR%\\Minidump"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*.dmp|*.hdmp|*.mdmp|*.wer|*.xml|*.tmp",
+   "minAgeDays": 7,
+   "deleteEmptyDirectories": true,
+   "riskLevel": "Low",
+   "iconPath": "FolderInformationOutline",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "DignosticDataViewerDataBase",
+   "type": "Files",
+   "header": "CleanUpHeaderWindows",
+   "description": "DignosticDataViewerDataBaseDesc",
+   "isPRO": false,
+   "paths": [
+    "%ProgramData%\\Microsoft\\Diagnosis\\EventTranscript"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "minAgeDays": 7,
+   "deleteEmptyDirectories": true,
+   "riskLevel": "Medium",
+   "iconPath": "DatabaseRemoveOutline",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "OldSckDskFiles",
+   "type": "Files",
+   "header": "CleanUpHeaderWindows",
+   "description": "OldSckDskFilesDesc",
+   "isPRO": false,
+   "paths": [
+    "?:\\FOUND.*"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*.CHK",
+   "minAgeDays": 30,
+   "deleteEmptyDirectories": true,
+   "riskLevel": "Low",
+   "iconPath": "FolderCogOutline",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "D3DShaderCache",
+   "type": "Files",
+   "header": "CleanUpHeaderGraphics",
+   "description": "D3DShaderCacheDesc",
+   "warning": "D3DShaderCacheWarningDesc",
+   "isPRO": false,
+   "paths": [
+    "%LOCALAPPDATA%\\D3DSCache",
+    "%LOCALAPPDATA%\\NVIDIA\\DXCache",
+    "%LOCALAPPDATA%\\NVIDIA\\GLCache",
+    "%LOCALAPPDATA%\\NVIDIA\\ComputeCache",
+    "%LOCALAPPDATA%\\AMD\\DxCache",
+    "%LOCALAPPDATA%\\AMD\\GLCache",
+    "%LOCALAPPDATA%\\AMD\\VkCache",
+    "%LOCALAPPDATA%\\Intel\\GfxCache",
+    "%LOCALAPPDATA%\\Intel\\ShaderCache"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "deleteEmptyDirectories": true,
+   "riskLevel": "High",
+   "iconPath": "CubeUnfolded",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "NvidiaCacheAndLogs",
+   "type": "Files",
+   "header": "CleanUpHeaderGraphics",
+   "description": "NvidiaCacheAndLogsDesc",
+   "isPRO": false,
+   "paths": [
+    "%LOCALAPPDATA%\\NVIDIA Corporation\\NVIDIA App\\CefCache",
+    "%LOCALAPPDATA%\\NVIDIA Corporation\\NVIDIA Share\\CefCache",
+    "%ProgramData%\\NVIDIA Corporation\\Downloader",
+    "%ProgramData%\\NVIDIA Corporation\\GeForce Experience\\Update",
+    "%ProgramData%\\NVIDIA Corporation\\NvTelemetry",
+    "%LOCALAPPDATA%\\NVIDIA Corporation\\GfeSDK\\CrashDumps"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "minAgeDays": 7,
+   "deleteEmptyDirectories": true,
+   "requiredProcessesClosed": [
+    "NVIDIA app",
+    "NVIDIA Share",
+    "NVIDIA Web Helper"
+   ],
+   "riskLevel": "Medium",
+   "iconPath": "ExpansionCardVariant",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "ChromeCache",
+   "type": "Files",
+   "header": "CleanUpHeaderBrowsers",
+   "description": "BrowserCacheDesc",
+   "isPRO": false,
+   "paths": [
+    "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Cache",
+    "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\Code Cache",
+    "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\*\\GPUCache",
+    "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\Crashpad\\reports"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "deleteEmptyDirectories": true,
+   "requiredProcessesClosed": [
+    "chrome"
+   ],
+   "riskLevel": "Low",
+   "iconPath": "GoogleChrome",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "EdgeCache",
+   "type": "Files",
+   "header": "CleanUpHeaderBrowsers",
+   "description": "BrowserCacheDesc",
+   "isPRO": false,
+   "paths": [
+    "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Cache",
+    "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\Code Cache",
+    "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\*\\GPUCache",
+    "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Crashpad\\reports"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "deleteEmptyDirectories": true,
+   "requiredProcessesClosed": [
+    "msedge"
+   ],
+   "riskLevel": "Low",
+   "iconPath": "MicrosoftEdge",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "BraveCache",
+   "type": "Files",
+   "header": "CleanUpHeaderBrowsers",
+   "description": "BrowserCacheDesc",
+   "isPRO": false,
+   "paths": [
+    "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Cache",
+    "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\Code Cache",
+    "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\*\\GPUCache",
+    "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\Crashpad\\reports"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "deleteEmptyDirectories": true,
+   "requiredProcessesClosed": [
+    "brave"
+   ],
+   "riskLevel": "Low",
+   "iconPath": "Web",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "OtherChromiumCache",
+   "type": "Files",
+   "header": "CleanUpHeaderBrowsers",
+   "description": "BrowserCacheDesc",
+   "isPRO": false,
+   "paths": [
+    "%LOCALAPPDATA%\\Vivaldi\\User Data\\*\\Cache",
+    "%LOCALAPPDATA%\\Vivaldi\\User Data\\*\\Code Cache",
+    "%LOCALAPPDATA%\\Vivaldi\\User Data\\*\\GPUCache",
+    "%APPDATA%\\Opera Software\\Opera *\\Cache",
+    "%APPDATA%\\Opera Software\\Opera *\\Code Cache",
+    "%APPDATA%\\Opera Software\\Opera *\\GPUCache"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "deleteEmptyDirectories": true,
+   "requiredProcessesClosed": [
+    "vivaldi",
+    "opera"
+   ],
+   "riskLevel": "Low",
+   "iconPath": "WebClock",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "FirefoxCache",
+   "type": "Files",
+   "header": "CleanUpHeaderBrowsers",
+   "description": "BrowserCacheDesc",
+   "isPRO": false,
+   "paths": [
+    "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles\\*\\cache2",
+    "%APPDATA%\\Mozilla\\Firefox\\Crash Reports\\pending"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "deleteEmptyDirectories": true,
+   "requiredProcessesClosed": [
+    "firefox"
+   ],
+   "riskLevel": "Low",
+   "iconPath": "Firefox",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "VisualStudioCache",
+   "type": "Files",
+   "header": "CleanUpHeaderDevelopment",
+   "description": "VisualStudioCacheDesc",
+   "paths": [
+    "%LOCALAPPDATA%\\Microsoft\\VisualStudio\\*\\ComponentModelCache",
+    "%LOCALAPPDATA%\\Microsoft\\VisualStudio\\*\\ImageLibrary",
+    "%LOCALAPPDATA%\\Microsoft\\VisualStudio\\*\\SettingsLogs",
+    "%LOCALAPPDATA%\\Microsoft\\VisualStudio\\*\\Cache",
+    "%TEMP%\\VSFeedbackIntelliCodeLogs"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "minAgeDays": 3,
+   "deleteEmptyDirectories": true,
+   "requiredProcessesClosed": [
+    "devenv",
+    "ServiceHub.Host.dotnet.x64",
+    "ServiceHub.IdentityHost"
+   ],
+   "riskLevel": "Medium",
+   "iconPath": "MicrosoftVisualStudio",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "NuGetCache",
+   "type": "Files",
+   "header": "CleanUpHeaderDevelopment",
+   "description": "NuGetCacheDesc",
+   "paths": [
+    "%LOCALAPPDATA%\\NuGet\\v3-cache",
+    "%TEMP%\\NuGetScratch",
+    "%TEMP%\\NuGet"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "minAgeDays": 7,
+   "deleteEmptyDirectories": true,
+   "riskLevel": "Low",
+   "iconPath": "PackageVariantClosed",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "NodePackageCache",
+   "type": "Files",
+   "header": "CleanUpHeaderDevelopment",
+   "description": "NodePackageCacheDesc",
+   "paths": [
+    "%LOCALAPPDATA%\\npm-cache",
+    "%LOCALAPPDATA%\\Yarn\\Cache",
+    "%LOCALAPPDATA%\\pnpm-cache"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*",
+   "minAgeDays": 14,
+   "deleteEmptyDirectories": true,
+   "riskLevel": "Medium",
+   "iconPath": "Nodejs",
+   "_source": "CleanUp.json"
+  },
+  {
+   "name": "DotNetDiagnosticFiles",
+   "type": "Files",
+   "header": "CleanUpHeaderDevelopment",
+   "description": "DotNetDiagnosticFilesDesc",
+   "isPRO": false,
+   "paths": [
+    "%LOCALAPPDATA%\\Microsoft\\CLR_v4.0\\UsageLogs",
+    "%USERPROFILE%\\.dotnet\\TelemetryStorageService"
+   ],
+   "includeInsideFolders": true,
+   "searchPattern": "*.log|*.json|*.tmp",
+   "minAgeDays": 14,
+   "deleteEmptyDirectories": true,
+   "requiredProcessesClosed": [
+    "dotnet",
+    "devenv"
+   ],
+   "riskLevel": "Low",
+   "iconPath": "DotNet",
+   "_source": "CleanUp.json"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Broker/Broker.csproj" />
+  <Project Path="Cli/Cli.csproj" />
+  <Project Path="Core/Core.csproj" />
+  <Project Path="Preview/Preview.csproj" />
+  <Project Path="SensorsHost/SensorsHost.csproj" />
+  <Project Path="Studio/Studio.csproj" />
+  <Project Path="Tests/Tests.csproj" />
+</Solution>

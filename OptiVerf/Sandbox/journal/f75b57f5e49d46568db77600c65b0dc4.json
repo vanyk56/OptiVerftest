@@ -1,0 +1,69 @@
+{
+  "id": "f75b57f5e49d46568db77600c65b0dc4",
+  "name": "builtin.gaming",
+  "started": "2026-12-17T19:37:14.2500869+00:00",
+  "steps": [
+    {
+      "id": "gaming.capture",
+      "target": "REG|HKCU\\System\\GameConfigStore|GameDVR_Enabled",
+      "before": "-",
+      "after": "D:0",
+      "source": "OptiVerf",
+      "risk": "Safe",
+      "reboot": false,
+      "status": "Restored",
+      "error": null
+    },
+    {
+      "id": "gaming.dvr",
+      "target": "REG|HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR|AppCaptureEnabled",
+      "before": "-",
+      "after": "D:0",
+      "source": "OptiVerf",
+      "risk": "Safe",
+      "reboot": false,
+      "status": "Restored",
+      "error": null
+    },
+    {
+      "id": "gaming.mode",
+      "target": "REG|HKCU\\Software\\Microsoft\\GameBar|AutoGameModeEnabled",
+      "before": "-",
+      "after": "D:1",
+      "source": "OptiVerf",
+      "risk": "Safe",
+      "reboot": false,
+      "status": "Restored",
+      "error": null
+    },
+    {
+      "id": "privacy.ads",
+      "target": "REG|HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo|Enabled",
+      "before": "-",
+      "after": "D:0",
+      "source": "OptiVerf",
+      "risk": "Safe",
+      "reboot": false,
+      "status": "Restored",
+      "error": null
+    },
+    {
+      "id": "privacy.tips338389",
+      "target": "REG|HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager|SubscribedContent-338389Enabled",
+      "before": "-",
+      "after": "D:0",
+      "source": "OptiVerf",
+      "risk": "Safe",
+      "reboot": false,
+      "status": "Restored",
+      "error": null
+    }
+  ],
+  "temporary": false,
+  "status": "Restored",
+  "error": null,
+  "finished": "2026-12-17T19:37:14.8421784+00:00",
+  "checksum": "84F9275EAA143A719879BD154B32DA351490867D20C816DEF32C767D2A784537",
+  "user": "agent",
+  "version": "0.1.0"
+}

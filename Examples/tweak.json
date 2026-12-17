@@ -1,0 +1,13 @@
+{
+  "id": "user.extensions",
+  "title": "Видимые расширения файлов",
+  "description": "Сделать расширения файлов видимыми в Проводнике",
+  "steps": [
+    {
+      "kind":"REG",
+      "path":"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+      "name":"HideFileExt",
+      "values":{"ON":"D:0","OFF":"D:1"}
+    }
+  ]
+}

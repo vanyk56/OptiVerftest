@@ -1,0 +1,21 @@
+PASS pack
+PASS list
+PASS list --pack rust
+PASS plan --profile gaming
+PASS apply --profile gaming
+PASS apply --profile gaming --yes --dry-run
+PASS apply --profile gaming --yes
+PASS apply --profile gaming --yes
+PASS detect --id gaming.mode
+PASS rollback --profile gaming --yes
+PASS pack --import Examples/tweak.json --yes
+PASS profile --import Examples/gaming.ovprofile.json --yes
+PASS plan --profile user.play
+PASS profile --delete user.play --yes
+PASS plan --profile bad
+PASS plan --profile rust-competitive
+PASS apply --pack debloat --yes
+PASS apply --profile rust --yes
+PASS --safe-reset --yes
+PASS measure --a TESTDIR/A --b TESTDIR/B --out TESTDIR
+PASS CLI sandbox

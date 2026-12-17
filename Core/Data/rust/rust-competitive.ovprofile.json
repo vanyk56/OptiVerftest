@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "id": "builtin.rust-competitive",
+  "name": {
+    "en": "Rust (competitive, extended)",
+    "ru": "Rust (соревновательный, расширенный)"
+  },
+  "description": {
+    "en": "Optional extended Rust profile: inherits builtin.rust and adds per-app FSO off, HAGS on and optional Nagle/delayed-ACK off. Requires a reboot; apply manually after reading warnings and keep A/B measurements. Not applied by Guard 1.0 automatically.",
+    "ru": "Опциональный расширенный профиль Rust: наследует builtin.rust и добавляет отключение FSO для приложения, включение HAGS и опциональное отключение Nagle/delayed ACK. Требует перезагрузки; применяйте вручную после предупреждений и сохраняйте A/B-измерения. Guard 1.0 автоматически не применяет."
+  },
+  "scope": "game",
+  "extends": "builtin.rust",
+  "target": {
+    "processes": ["RustClient.exe", "Rust.exe"],
+    "title": "Rust",
+    "steamAppId": "252490",
+    "executable": "RustClient.exe"
+  },
+  "version": "1.0.0",
+  "author": "OptiVerf Team",
+  "appVersion": "1.0.0",
+  "options": {
+    "requireReboot": true,
+    "createRestorePoint": true,
+    "rollbackOnFailure": true,
+    "aggressiveness": "extended",
+    "onlyOnAc": true,
+    "anticheatSafe": true,
+    "guardRuleId": null
+  },
+  "entries": {
+    "rust.gpu-preference": "ON",
+    "rust.game-mode-on": "ON",
+    "rust.fso-off": "ON",
+    "rust.hags-on": "ON",
+    "rust.nagle-off": "ON"
+  },
+  "packVersions": {
+    "rust": "1.0.0",
+    "gaming": "1.0.0"
+  }
+}

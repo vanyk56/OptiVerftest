@@ -1,0 +1,173 @@
+[
+  {
+    "pack": "core",
+    "count": 224,
+    "writable": 14,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX",
+      "Winutil",
+      "Win11Debloat",
+      "Sophia",
+      "OptiVerf"
+    ]
+  },
+  {
+    "pack": "services",
+    "count": 24,
+    "writable": 15,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX",
+      "Winutil",
+      "Sophia",
+      "OptiVerf"
+    ]
+  },
+  {
+    "pack": "gaming",
+    "count": 16,
+    "writable": 5,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX",
+      "Winutil",
+      "Win11Debloat",
+      "Sophia",
+      "OptiVerf"
+    ]
+  },
+  {
+    "pack": "appearance",
+    "count": 127,
+    "writable": 33,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX",
+      "Winutil",
+      "Win11Debloat",
+      "Sophia",
+      "OptiVerf"
+    ]
+  },
+  {
+    "pack": "privacy",
+    "count": 92,
+    "writable": 15,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX",
+      "Winutil",
+      "Win11Debloat",
+      "Sophia",
+      "OptiVerf"
+    ]
+  },
+  {
+    "pack": "ai-recall",
+    "count": 6,
+    "writable": 2,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX",
+      "Win11Debloat",
+      "OptiVerf"
+    ]
+  },
+  {
+    "pack": "power",
+    "count": 20,
+    "writable": 6,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX",
+      "Winutil",
+      "Sophia",
+      "OptiVerf"
+    ]
+  },
+  {
+    "pack": "debloat",
+    "count": 173,
+    "writable": 14,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX",
+      "Winutil",
+      "Win11Debloat"
+    ]
+  },
+  {
+    "pack": "network",
+    "count": 16,
+    "writable": 3,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX",
+      "Winutil",
+      "Win11Debloat",
+      "Sophia",
+      "OptiVerf"
+    ]
+  },
+  {
+    "pack": "performance",
+    "count": 8,
+    "writable": 2,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX",
+      "Winutil",
+      "Sophia",
+      "OptiVerf"
+    ]
+  },
+  {
+    "pack": "security",
+    "count": 23,
+    "writable": 1,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX",
+      "Winutil",
+      "Sophia",
+      "OptiVerf"
+    ]
+  },
+  {
+    "pack": "cleanup",
+    "count": 24,
+    "writable": 0,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX"
+    ]
+  },
+  {
+    "pack": "bios-safe",
+    "count": 2,
+    "writable": 0,
+    "enabled": true,
+    "sources": [
+      "OpenBoosterX"
+    ]
+  },
+  {
+    "pack": "rust",
+    "count": 5,
+    "writable": 5,
+    "enabled": true,
+    "sources": [
+      "OptiVerf"
+    ]
+  },
+  {
+    "pack": "pbo",
+    "count": 1,
+    "writable": 0,
+    "enabled": true,
+    "sources": [
+      "OptiVerf"
+    ]
+  }
+]

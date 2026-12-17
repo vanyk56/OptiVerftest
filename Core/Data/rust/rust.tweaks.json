@@ -1,0 +1,352 @@
+{
+  "tweaks": [
+    {
+      "schemaVersion": "1.0",
+      "id": "rust.gpu-preference",
+      "name": {
+        "en": "Rust: high-performance GPU",
+        "ru": "Rust: высокопроизводительный GPU"
+      },
+      "description": {
+        "en": "Sets the Windows per-application GPU preference for the Rust executable to High performance. Useful on laptops and multi-GPU systems; no files, drivers or game process are modified.",
+        "ru": "Задаёт для исполняемого файла Rust персональное предпочтение GPU «Высокая производительность» в Windows. Полезно на ноутбуках и системах с двумя GPU; файлы, драйверы и процесс игры не изменяются."
+      },
+      "category": "gaming.rust",
+      "tags": ["rust", "gaming", "gpu", "per-app", "eac-safe"],
+      "risk": "Safe",
+      "level": 1,
+      "conditions": { "os": { "minBuild": 17763 } },
+      "requiresReboot": false,
+      "source": {
+        "pack": "rust",
+        "license": "Proprietary",
+        "originalId": "optiverf.rust.gpu-preference",
+        "notes": "Собственный проверенный слой OptiVerf; см. docs/13_RUST_PROFILE_RU.md"
+      },
+      "defaultState": "DEFAULT",
+      "recommendedState": "ON",
+      "configurableParams": [
+        {
+          "name": "gameExePath",
+          "type": "string",
+          "required": true,
+          "default": "auto",
+          "autoResolve": "rust.gameExePath",
+          "description": {
+            "en": "Full path to RustClient.exe (or legacy Rust.exe).",
+            "ru": "Полный путь к RustClient.exe (или legacy Rust.exe)."
+          }
+        }
+      ],
+      "breaks": {
+        "en": [
+          "Only affects the selected executable when Windows chooses a GPU; no effect on single-GPU systems.",
+          "If the game is moved to another folder, the preference must be re-applied for the new path."
+        ],
+        "ru": [
+          "Влияет только на выбранный exe, когда Windows выбирает GPU; на системах с одним GPU эффекта нет.",
+          "При переносе игры в другую папку предпочтение нужно применить заново для нового пути."
+        ]
+      },
+      "states": {
+        "ON": { "steps": ["s1"] },
+        "OFF": { "steps": ["s1"] },
+        "DEFAULT": { "steps": ["s1"] }
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "REG",
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\DirectX\\UserGpuPreferences",
+          "name": "{{param:gameExePath}}",
+          "type": "REG_SZ",
+          "value": {
+            "ON": "GpuPreference=2;",
+            "OFF": "GpuPreference=0;",
+            "DEFAULT": { "delete": true }
+          },
+          "createKey": true,
+          "notes": "Per-app preference only (HKCU); rollback restores the previous value or removes it."
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "rust.game-mode-on",
+      "name": {
+        "en": "Rust: Windows Game Mode on",
+        "ru": "Rust: игровой режим Windows включён"
+      },
+      "description": {
+        "en": "Ensures Windows Game Mode is enabled while the Rust profile is active. This is a standard HKCU value; it is reversible and requires no reboot.",
+        "ru": "Гарантирует включённый игровой режим Windows, пока активен профиль Rust. Это стандартное значение HKCU; оно обратимо и не требует перезагрузки."
+      },
+      "category": "gaming.rust",
+      "tags": ["rust", "gaming", "game-mode", "eac-safe"],
+      "risk": "Safe",
+      "level": 1,
+      "conditions": { "os": { "minBuild": 17763 } },
+      "requiresReboot": false,
+      "source": {
+        "pack": "rust",
+        "license": "Proprietary",
+        "originalId": "optiverf.rust.game-mode-on",
+        "notes": "Собственный проверенный слой OptiVerf; см. docs/13_RUST_PROFILE_RU.md"
+      },
+      "defaultState": "DEFAULT",
+      "recommendedState": "ON",
+      "breaks": {
+        "en": [
+          "Game Mode only changes foreground scheduling hints; on some systems the effect is within measurement noise.",
+          "If another profile explicitly disables Game Mode, conflict resolution shows the conflict before apply."
+        ],
+        "ru": [
+          "Игровой режим меняет только подсказки планировщику для активной игры; на части систем эффект в пределах шума измерений.",
+          "Если другой профиль явно выключает Game Mode, конфликт показывается до применения."
+        ]
+      },
+      "states": {
+        "ON": { "steps": ["s1"] },
+        "OFF": { "steps": ["s1"] },
+        "DEFAULT": { "steps": ["s1"] }
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "REG",
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\GameBar",
+          "name": "AutoGameModeEnabled",
+          "type": "REG_DWORD",
+          "value": {
+            "ON": 1,
+            "OFF": 0,
+            "DEFAULT": { "delete": true }
+          },
+          "createKey": true,
+          "notes": "HKCU only; rollback restores the previous value or removes the value."
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "rust.fso-off",
+      "name": {
+        "en": "Rust: disable fullscreen optimizations (per-app)",
+        "ru": "Rust: отключить полноэкранные оптимизации (для приложения)"
+      },
+      "description": {
+        "en": "Adds the per-application AppCompat layer that disables fullscreen optimizations for the Rust executable. The game files and executable are not modified; only the per-user compatibility layer is changed.",
+        "ru": "Добавляет персональный слой совместимости AppCompat, отключающий полноэкранные оптимизации для exe Rust. Файлы и исполняемый файл игры не изменяются; меняется только пользовательский слой совместимости."
+      },
+      "category": "gaming.rust",
+      "tags": ["rust", "gaming", "fso", "appcompat", "extended"],
+      "risk": "Moderate",
+      "level": 2,
+      "conditions": { "os": { "minBuild": 17763 } },
+      "requiresReboot": false,
+      "source": {
+        "pack": "rust",
+        "license": "Proprietary",
+        "originalId": "optiverf.rust.fso-off",
+        "notes": "Собственный проверенный слой OptiVerf; см. docs/13_RUST_PROFILE_RU.md"
+      },
+      "defaultState": "DEFAULT",
+      "recommendedState": "ON",
+      "configurableParams": [
+        {
+          "name": "gameExePath",
+          "type": "string",
+          "required": true,
+          "default": "auto",
+          "autoResolve": "rust.gameExePath",
+          "description": {
+            "en": "Full path to RustClient.exe (or legacy Rust.exe).",
+            "ru": "Полный путь к RustClient.exe (или legacy Rust.exe)."
+          }
+        }
+      ],
+      "breaks": {
+        "en": [
+          "Fullscreen optimizations off may change alt-tab, overlay and capture behavior in some GPU driver versions.",
+          "Not guaranteed to improve FPS; measure on your system. Per-app only and reversible by removing the layer value."
+        ],
+        "ru": [
+          "Отключение полноэкранных оптимизаций может изменить поведение alt-tab, оверлеев и захвата на части версий драйверов GPU.",
+          "Не гарантирует рост FPS; проверяйте измерением. Затрагивает только приложение и обратимо удалением значения слоя."
+        ]
+      },
+      "states": {
+        "ON": { "steps": ["s1"] },
+        "OFF": { "steps": ["s1"] },
+        "DEFAULT": { "steps": ["s1"] }
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "REG",
+          "hive": "HKCU",
+          "path": "Software\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags\\Layers",
+          "name": "{{param:gameExePath}}",
+          "type": "REG_SZ",
+          "value": {
+            "ON": "~ DISABLEDXMAXIMIZEDWINDOWEDMODE",
+            "OFF": { "delete": true },
+            "DEFAULT": { "delete": true }
+          },
+          "createKey": true,
+          "notes": "Per-user AppCompat layer only; rollback restores any previous layer string or removes it."
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "rust.hags-on",
+      "name": {
+        "en": "Rust: Hardware-Accelerated GPU Scheduling on",
+        "ru": "Rust: аппаратное планирование GPU (HAGS) включено"
+      },
+      "description": {
+        "en": "Enables Hardware-Accelerated GPU Scheduling system-wide for the extended Rust profile. Requires a reboot; not applied by Guard 1.0.",
+        "ru": "Включает аппаратное планирование GPU (HAGS) на уровне системы для расширенного профиля Rust. Требует перезагрузки; не применяется Guard 1.0."
+      },
+      "category": "gaming.rust",
+      "tags": ["rust", "gaming", "hags", "gpu", "extended", "reboot"],
+      "risk": "Moderate",
+      "level": 2,
+      "conditions": { "os": { "minBuild": 19041 } },
+      "requiresReboot": true,
+      "source": {
+        "pack": "rust",
+        "license": "Proprietary",
+        "originalId": "optiverf.rust.hags-on",
+        "notes": "Собственный проверенный слой OptiVerf; см. docs/13_RUST_PROFILE_RU.md"
+      },
+      "defaultState": "DEFAULT",
+      "recommendedState": "ON",
+      "breaks": {
+        "en": [
+          "Requires a reboot; the extended profile opts in explicitly.",
+          "HAGS is system-wide and may affect other games, capture/overlay tools and some anti-cheat/driver combinations.",
+          "On some systems HAGS gives no gain or a small regression; keep before/after measurements and roll back if needed."
+        ],
+        "ru": [
+          "Требует перезагрузки; расширенный профиль включается только с явным согласием.",
+          "HAGS действует на всю систему и может влиять на другие игры, средства захвата/оверлеи и отдельные сочетания античитов/драйверов.",
+          "На части систем HAGS не даёт прироста или даёт небольшой регресс; сохраняйте измерения до/после и откатывайте при необходимости."
+        ]
+      },
+      "states": {
+        "ON": { "steps": ["s1"] },
+        "OFF": { "steps": ["s1"] },
+        "DEFAULT": { "steps": ["s1"] }
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "REG",
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "name": "HwSchMode",
+          "type": "REG_DWORD",
+          "value": {
+            "ON": 2,
+            "OFF": 1,
+            "DEFAULT": { "delete": true }
+          },
+          "createKey": true,
+          "notes": "HKLM; rollback restores the prior value. Effective after reboot; PendingReboot verify is used by the engine."
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "id": "rust.nagle-off",
+      "name": {
+        "en": "Rust: disable Nagle / delayed ACK on the active interface (optional)",
+        "ru": "Rust: отключить Nagle / delayed ACK на активном интерфейсе (опционально)"
+      },
+      "description": {
+        "en": "Sets TcpAckFrequency=1 and TCPNoDelay=1 on the selected TCP/IP interface. Rust gameplay traffic is mostly UDP, so this is an optional extended tweak for Steam/auth TCP flows; raw FPS effect is often absent.",
+        "ru": "Устанавливает TcpAckFrequency=1 и TCPNoDelay=1 для выбранного интерфейса TCP/IP. Игровой трафик Rust в основном UDP, поэтому это опциональный твик расширенного уровня для TCP-потоков Steam/авторизации; на FPS часто не влияет."
+      },
+      "category": "gaming.rust",
+      "tags": ["rust", "gaming", "network", "tcp", "nagle", "extended", "optional"],
+      "risk": "Moderate",
+      "level": 3,
+      "conditions": { "os": { "minBuild": 17763 } },
+      "requiresReboot": false,
+      "source": {
+        "pack": "rust",
+        "license": "Proprietary",
+        "originalId": "optiverf.rust.nagle-off",
+        "notes": "Собственный проверенный слой OptiVerf; см. docs/13_RUST_PROFILE_RU.md"
+      },
+      "defaultState": "DEFAULT",
+      "recommendedState": "ON",
+      "configurableParams": [
+        {
+          "name": "ifGuid",
+          "type": "string",
+          "required": true,
+          "default": "auto",
+          "autoResolve": "network.defaultRouteInterfaceGuid",
+          "description": {
+            "en": "GUID of the active default-route network interface.",
+            "ru": "GUID активного сетевого интерфейса с маршрутом по умолчанию."
+          }
+        }
+      ],
+      "breaks": {
+        "en": [
+          "Rust gameplay uses mostly UDP; this tweak often changes nothing measurable in FPS or ping.",
+          "Affects all TCP connections on the selected interface (not only Rust); applies to new connections.",
+          "If the active interface changes (Wi-Fi/Ethernet), re-apply with the new interface GUID; unresolved auto-params skip the tweak with a warning."
+        ],
+        "ru": [
+          "Игровой трафик Rust в основном UDP; твик часто не даёт измеримых изменений FPS или ping.",
+          "Затрагивает все TCP-соединения выбранного интерфейса (не только Rust); действует на новые соединения.",
+          "При смене активного интерфейса (Wi-Fi/Ethernet) нужно применить твик заново с новым GUID; неразрешённые auto-параметры пропускают твик с предупреждением."
+        ]
+      },
+      "states": {
+        "ON": { "steps": ["s1", "s2"] },
+        "OFF": { "steps": ["s1", "s2"] },
+        "DEFAULT": { "steps": ["s1", "s2"] }
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "REG",
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\{{param:ifGuid}}",
+          "name": "TcpAckFrequency",
+          "type": "REG_DWORD",
+          "value": {
+            "ON": 1,
+            "OFF": 2,
+            "DEFAULT": { "delete": true }
+          },
+          "createKey": false,
+          "notes": "Existing interface key only; rollback restores prior value or removes it."
+        },
+        {
+          "id": "s2",
+          "kind": "REG",
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\{{param:ifGuid}}",
+          "name": "TCPNoDelay",
+          "type": "REG_DWORD",
+          "value": {
+            "ON": 1,
+            "OFF": 0,
+            "DEFAULT": { "delete": true }
+          },
+          "createKey": false,
+          "notes": "Existing interface key only; rollback restores prior value or removes it."
+        }
+      ]
+    }
+  ]
+}

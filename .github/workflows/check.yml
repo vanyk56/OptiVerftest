@@ -1,0 +1,15 @@
+name: build-and-sandbox
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: ./Build.ps1
+        shell: pwsh
+      - run: python Tools/smoke.py artifacts/win-x64/OptiVerf.exe

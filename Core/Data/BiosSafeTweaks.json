@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ami-hyper-threading",
+    "displayName": "Hyper-Threading",
+    "description": "CPU SMT/Hyper-Threading toggle.",
+    "biosKey": "Hyper-Threading",
+    "allowedValues": [
+      "Enabled",
+      "Disabled"
+    ],
+    "recommendedValue": "Enabled",
+    "riskLevel": "Low",
+    "requiresReboot": true,
+    "vendor": "AMI",
+    "enabled": true
+  },
+  {
+    "id": "ami-resizable-bar",
+    "displayName": "Resizable BAR",
+    "description": "PCIe Resizable BAR switch.",
+    "biosKey": "Resizable BAR",
+    "allowedValues": [
+      "Enabled",
+      "Disabled"
+    ],
+    "recommendedValue": "Enabled",
+    "riskLevel": "Low",
+    "requiresReboot": true,
+    "vendor": "AMI",
+    "enabled": true
+  }
+]

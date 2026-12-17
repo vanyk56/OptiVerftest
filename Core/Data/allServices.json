@@ -1,0 +1,5183 @@
+[
+  {
+    "ServiceName": "AJRouter",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBAllJoyn (virtual network for smart devices)" ]
+  },
+  {
+    "ServiceName": "ALG",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AppIDSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBRestrict software startup rights" ]
+  },
+  {
+    "ServiceName": "Appinfo",
+    "IsBlocked": false,
+    "IsBlocked11": false, 
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AppMgmt",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBInstalling PC applications on a local area network", "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "AppReadiness",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWindows Updates", "WBMicrosoft Store" ]
+  },
+  {
+    "ServiceName": "AppVClient",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AppXSvc",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Store", "WBBoosterX applications", "WBStoreX", "WBAboutProgramInSettings" ]
+  },
+  {
+    "ServiceName": "AssignedAccessManagerSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWindows Kiosk" ]
+  },
+  {
+    "ServiceName": "AudioEndpointBuilder",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBAll sound" ]
+  },
+  {
+    "ServiceName": "Audiosrv",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBAll sound" ]
+  },
+  {
+    "ServiceName": "autotimesvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBAutomatic time setting via phone" ]
+  },
+  {
+    "ServiceName": "AxInstSV",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BDESVC",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBBitLocker", "WBData Encryption" ]
+  },
+  {
+    "ServiceName": "BFE",
+    "IsBlocked": false,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBFirewall", "WBRadeon Software", "WBMicrosoft Store", "WBWindows11Panel", "WBAntiZapret", "WBVPN" ]
+  },
+  {
+    "ServiceName": "BITS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBWindows Updates", "WBMicrosoft Office" ]
+  },
+  {
+    "ServiceName": "BrokerInfrastructure",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Browser",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBSMB1 Component", "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "BTAGService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBBluetooth" ]
+  },
+  {
+    "ServiceName": "BthAvctpSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBBluetooth" ]
+  },
+  {
+    "ServiceName": "bthserv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBBluetooth" ]
+  },
+  {
+    "ServiceName": "camsvc",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Store", "WBMicrophone" ]
+  },
+  {
+    "ServiceName": "CDPSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBNight Light", "WBVirtual Desktops", "WBYour Phone", "WBPhoneLink" ]
+  },
+  {
+    "ServiceName": "CertPropSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBSmart Cards" ]
+  },
+  {
+    "ServiceName": "ClipSVC",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Store" ]
+  },
+  {
+    "ServiceName": "cloudidsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "COMSysApp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBCOM+", "WB.NET Framework", "WBActiveX", "WBDirectX", "WBLastActivityView" ]
+  },
+  {
+    "ServiceName": "CoreMessagingRegistrar",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CryptSvc",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CscService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBCaching of files in public folders" ]
+  },
+  {
+    "ServiceName": "DcomLaunch",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "defragsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBHDD Defragmentation", "WBSSD Optimization" ]
+  },
+  {
+    "ServiceName": "DeviceAssociationService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBDevice Pairing", "WBDevices in Settings" ]
+  },
+  {
+    "ServiceName": "DeviceInstall",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "DevQueryBroker",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBDevices with background support" ]
+  },
+  {
+    "ServiceName": "Dhcp",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBInternet", "WBWIFI" ]
+  },
+  {
+    "ServiceName": "diagnosticshub.standardcollector.service",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "diagsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "DiagTrack",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "DialogBlockingService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "DispBrokerDesktopSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBRemote monitor management", "WBMonitorSettings", "WBSecondMonitor", "WBFreqDefaulting", "WBVirtualDesktop" ]
+  },
+  {
+    "ServiceName": "DisplayEnhancementService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBAdjusting monitor brightness via keys" ]
+  },
+  {
+    "ServiceName": "DmEnrollmentSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBOffline Windows updates" ]
+  },
+  {
+    "ServiceName": "dmwappushservice",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PCManager Service Store",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBPC Manager" ]
+  },
+  {
+    "ServiceName": "NahimicService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBNahimic" ]
+  },
+  {
+    "ServiceName": "PrintScanBrokerService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBPrinter" ]
+  },
+  {
+    "ServiceName": "PrintDeviceConfigurationService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBPrinter" ]
+  },
+  {
+    "ServiceName": "LocalKdc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MDCoreSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "refsdedupsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ApxSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CloudBackupRestoreSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WSAIFabricSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Dnscache",
+    "IsBlocked": false,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBMicrosoft Store", "WBMetaLink", "WBLocal network", "WBVPN", "WBRemote control", "WBWIFI", "WBAntiZapret" ]
+  },
+  {
+    "ServiceName": "DoSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBWindows updates (delivery optimization)", "WBMicrosoft Office Installation" ]
+  },
+  {
+    "ServiceName": "dot3svc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWired8021X" ]
+  },
+  {
+    "ServiceName": "DPS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBNetwork usage in Task Manager", "WBInternetUsage" ]
+  },
+  {
+    "ServiceName": "DsmSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBOnline auto driver selection", "WBAdding new Bluetooth devices", "WBRemoving Bluetooth devices" ]
+  },
+  {
+    "ServiceName": "DsSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWIN+SHIFT+S2", "WBTrimming in Movies and TV", "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "DusmSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBNetworkAndInternetInSettings" ]
+  },
+  {
+    "ServiceName": "Eaphost",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBEapAuthentication" ]
+  },
+  {
+    "ServiceName": "edgeupdate",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "edgeupdatem",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "EFS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBData Encryption", "WBExtended buffer WIN+V", "WBWIN+SHIFT+S2" ]
+  },
+  {
+    "ServiceName": "embeddedmode",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "EntAppSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "EventLog",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBWindows Event Log", "WBInternet" ]
+  },
+  {
+    "ServiceName": "EventSystem",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBCOM+", "WB.NET Framework", "WBActiveX", "WBDirectX", "WBLastActivityView" ]
+  },
+  {
+    "ServiceName": "Fax",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBFax" ]
+  },
+  {
+    "ServiceName": "fdPHost",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "FDResPub",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network", "WBThere will be DCOM errors" ]
+  },
+  {
+    "ServiceName": "fhsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBFile history" ]
+  },
+  {
+    "ServiceName": "FontCache",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBMicrosoft Office" ]
+  },
+  {
+    "ServiceName": "FontCache3.0.0.0",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "FrameServer",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWebcam" ]
+  },
+  {
+    "ServiceName": "FSE",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBWIN+SHIFT+S2" ]
+  },
+  {
+    "ServiceName": "gpsvc",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "GraphicsPerfSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "hidserv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBAdditional buttons on devices (scripts)", "WBGHUB", "WBOnboardMemoryManager", "WBRazer Synapse", "WBBloody Software" ]
+  },
+  {
+    "ServiceName": "HvHost",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Virtual Machines" ]
+  },
+  {
+    "ServiceName": "icssvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "IKEEXT",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBXBOX", "WBVPN" ]
+  },
+  {
+    "ServiceName": "InstallService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMinecraftLauncher", "WBMicrosoft Store" ]
+  },
+  {
+    "ServiceName": "iphlpsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBIPv6", "WBXBOX" ]
+  },
+  {
+    "ServiceName": "IpxlatCfgSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBIPv4 IPv6 Conversion" ]
+  },
+  {
+    "ServiceName": "IsoEnvBroker",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBIsolatedEnvironments" ]
+  },
+  {
+    "ServiceName": "KeyIso",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBVisual Studio Installation", "WBMicrosoft Office Installation", "WBYour phone", "WBPhoneLink", "WBPin code login", "WBFingerprint login", "WBFace recognition login", "WBLogitech GHUB Drivers Installation" ]
+  },
+  {
+    "ServiceName": "KtmRm",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBSaving data when canceling movement in the local network" ]
+  },
+  {
+    "ServiceName": "LanmanServer",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBMetaLink", "WBSmbSharing", "WBGTA", "WBRAGEMP", "WBRockstar Launcher" ]
+  },
+  {
+    "ServiceName": "LGHUBUpdaterService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBGHUB" ]
+  },
+  {
+    "ServiceName": "LanmanWorkstation",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network", "WBWindows Archiving", "WBSystem Protection", "WBAMD Ryzen Master", "WBGTA", "WBRAGEMP", "WBRockstar Launcher", "WBGHUB", "WBRazer Synapse" ]
+  },
+  {
+    "ServiceName": "lfsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMaps", "WBLocation" ]
+  },
+  {
+    "ServiceName": "LicenseManager",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Store", "WBPhoto" , "WBAppxMicrosoftApps" ]
+  },
+  {
+    "ServiceName": "lltdsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "lmhosts",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBNetbiosNames" ]
+  },
+  {
+    "ServiceName": "LSM",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "LxpSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBDownloading other system languages" ]
+  },
+  {
+    "ServiceName": "MapsBroker",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBMaps", "WBLocation" ]
+  },
+  {
+    "ServiceName": "LGHUBUpdaterService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBGHUB" ]
+  },
+  {
+    "ServiceName": "McpManagementService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBPrinter" ]
+  },
+  {
+    "ServiceName": "MicrosoftEdgeElevationService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MixedRealityOpenXRSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMixed reality", "WBVirtual reality", "WBAugmented reality" ]
+  },
+  {
+    "ServiceName": "mpssvc",
+    "IsBlocked": false,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBMicrosoft Store", "WBWindows11Panel" ]
+  },
+  {
+    "ServiceName": "MSDTC",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBDistributedTransactions" ]
+  },
+  {
+    "ServiceName": "MSiSCSI",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "msiserver",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MsKeyboardFilter",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NaturalAuthentication",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBPin code login", "WBFingerprint login", "WBFace recognition login", "WBExternal device login", "WBPassword login" ]
+  },
+  {
+    "ServiceName": "NcaSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NcbService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBNight Light", "WBBluetooth", "WBVirtual Desktops", "WBYour Phone", "WBPhoneLink" ]
+  },
+  {
+    "ServiceName": "NcdAutoSetup",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Netlogon",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Netman",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "netprofm",
+    "IsBlocked": false,
+    "IsBlocked11": true,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NetSetupSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NetTcpPortSharing",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NgcCtnrSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBPin code login", "WBFingerprint login", "WBFace recognition login", "WBSmart cards" ]
+  },
+  {
+    "ServiceName": "NgcSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBPin code login", "WBFingerprint login", "WBFace recognition login", "WBSmart cards" ]
+  },
+  {
+    "ServiceName": "NlaSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBInternet" ]
+  },
+  {
+    "ServiceName": "nsi",
+    "IsBlocked": false,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBWIFI" ]
+  },
+  {
+    "ServiceName": "p2pimsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "p2psvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "PcaSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBProgram compatibility", "WBEAGamesLaunch" ]
+  },
+  {
+    "ServiceName": "PeerDistSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "perceptionsimulation",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBHolograms" ]
+  },
+  {
+    "ServiceName": "PerfHost",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PhoneSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBFax" ]
+  },
+  {
+    "ServiceName": "pla",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PlugPlay",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PNRPAutoReg",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBIPv6" ]
+  },
+  {
+    "ServiceName": "PNRPsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBIPv6", "WBVPN", "WBWARPWarning" ]
+  },
+  {
+    "ServiceName": "PolicyAgent",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBVPN", "WBIpsec" ]
+  },
+  {
+    "ServiceName": "Power",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PrintNotify",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBPrinter" ]
+  },
+  {
+    "ServiceName": "ProfSvc",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PushToInstall",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "QWAVE",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "RasAuto",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RasMan",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBVPN", "WBRemoteAccessConnections" ]
+  },
+  {
+    "ServiceName": "RemoteAccess",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RemoteRegistry",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RetailDemo",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RmSvc",
+    "IsBlocked": false,
+    "IsBlocked11": true,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBAirplane mode", "WBRadio", "WBWindows11Panel" ]
+  },
+  {
+    "ServiceName": "RpcEptMapper",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RpcLocator",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBRealtek Audio Console" ]
+  },
+  {
+    "ServiceName": "RpcSs",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SamSs",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SCardSvr",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBSmart cards" ]
+  },
+  {
+    "ServiceName": "ScDeviceEnum",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Schedule",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBScheduledTasks" ]
+  },
+  {
+    "ServiceName": "SCPolicySvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBSmart cards" ]
+  },
+  {
+    "ServiceName": "SDRSVC",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWindows Backup", "WBWindows Recovery" ]
+  },
+  {
+    "ServiceName": "seclogon",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SecurityHealthService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBSecuityUI2" ]
+  },
+  {
+    "ServiceName": "SEMgrSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBNFC" ]
+  },
+  {
+    "ServiceName": "SENS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBLastActivityView" ]
+  },
+  {
+    "ServiceName": "Sense",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SensorDataService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBTablet sensors" ]
+  },
+  {
+    "ServiceName": "SensorService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBTablet sensors", "WBBatteryInSettings" ]
+  },
+  {
+    "ServiceName": "SensrSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBTablet sensors" ]
+  },
+  {
+    "ServiceName": "SessionEnv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SgrmBroker",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBSystem integrity check" ]
+  },
+  {
+    "ServiceName": "SharedAccess",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBInternetSharing" ]
+  },
+  {
+    "ServiceName": "SharedRealitySvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMixed reality", "WBVirtual reality", "WBAugmented reality" ]
+  },
+  {
+    "ServiceName": "ShellHWDetection",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBISOMounting", "WBDiskIcons" ]
+  },
+  {
+    "ServiceName": "shpamsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "smphost",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBRAID", "WBPowerShell command Get-PhysicalDisk", "WBDisk Management" ]
+  },
+  {
+    "ServiceName": "SmsRouter",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SNMPTRAP",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "spectrum",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBHolograms" ]
+  },
+  {
+    "ServiceName": "Spooler",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBPrinter" ]
+  },
+  {
+    "ServiceName": "sppsvc",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SSDPSRV",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network", "WBWi-Fi Direct" ]
+  },
+  {
+    "ServiceName": "ssh-agent",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SstpSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBVPN" ]
+  },
+  {
+    "ServiceName": "StateRepository",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBAllElements" ]
+  },
+  {
+    "ServiceName": "stisvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBPrinter" ]
+  },
+  {
+    "ServiceName": "StorSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBMicrosoft Store" ]
+  },
+  {
+    "ServiceName": "svsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBCheck HDD bad sectors" ]
+  },
+  {
+    "ServiceName": "swprv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWindows Backup", "WBWindows Restore", "WBSystem Restore", "WBSystem Protection" ]
+  },
+  {
+    "ServiceName": "SysMain",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBLastActivityView" ]
+  },
+  {
+    "ServiceName": "SystemEventsBroker",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBBackgroundTasks" ]
+  },
+  {
+    "ServiceName": "TabletInputService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBPen", "WBTouch Keyboard", "WBMicrosoft IME (Chinese, Japanese, etc. keyboards)" ]
+  },
+  {
+    "ServiceName": "TextInputManagementService",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "TapiSrv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBFax" ]
+  },
+  {
+    "ServiceName": "TermService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Themes",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "TieringEngineService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBStorage Tiering Management for Windows Server" ]
+  },
+  {
+    "ServiceName": "TimeBrokerSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "TokenBroker",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBSign in with Microsoft", "WBMicrosoft Store", "WBNight Light" ]
+  },
+  {
+    "ServiceName": "TrkWks",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "TroubleshootingSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "TrustedInstaller",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "tzautoupdate",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UevAgentService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "uhssvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UmRdpService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "upnphost",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "UserManager",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UsoSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VacSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMixed reality" ]
+  },
+  {
+    "ServiceName": "VaultSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vds",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VGAuthService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vm3dservice",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmicguestinterface",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Virtual Machines" ]
+  },
+  {
+    "ServiceName": "vmicheartbeat",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Virtual Machines" ]
+  },
+  {
+    "ServiceName": "vmickvpexchange",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Virtual Machines" ]
+  },
+  {
+    "ServiceName": "vmicrdv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Virtual Machines" ]
+  },
+  {
+    "ServiceName": "vmicshutdown",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Virtual Machines" ]
+  },
+  {
+    "ServiceName": "vmictimesync",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Virtual Machines" ]
+  },
+  {
+    "ServiceName": "vmicvmsession",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Virtual Machines" ]
+  },
+  {
+    "ServiceName": "vmicvss",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Virtual Machines" ]
+  },
+  {
+    "ServiceName": "VMTools",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmvss",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VSS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWindows Backup", "WBWindows Recovery", "WBSystem Restore", "WBSystem Protection", "WBFile History" ]
+  },
+  {
+    "ServiceName": "W32Time",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBOnline Time Synchronization" ]
+  },
+  {
+    "ServiceName": "WaaSMedicSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWindows Update Troubleshooter" ]
+  },
+  {
+    "ServiceName": "WalletService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWallet" ]
+  },
+  {
+    "ServiceName": "WarpJITSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBEDGE Protection" ]
+  },
+  {
+    "ServiceName": "wbengine",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWindows Backup", "WBWindows Recovery", "WBSystem Restore", "WBSystem Protection" ]
+  },
+  {
+    "ServiceName": "WbioSrvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBPIN sign-in", "WBFingerprint sign-in", "WBFace sign-in" ]
+  },
+  {
+    "ServiceName": "Wcmsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBWIFI" ]
+  },
+  {
+    "ServiceName": "wcncsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBRouter setup" ]
+  },
+  {
+    "ServiceName": "WdiServiceHost",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBSystem Diagnostics" ]
+  },
+  {
+    "ServiceName": "WdiSystemHost",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBSystem Diagnostics" ]
+  },
+  {
+    "ServiceName": "WdNisSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WebClient",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWebDAV Public Access" ]
+  },
+  {
+    "ServiceName": "Wecsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "WEPHOSTSVC",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "wercplsupport",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBSystem Stability Monitor" ]
+  },
+  {
+    "ServiceName": "WerSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WFDSConMgrSvc",
+    "IsBlocked": false,
+    "IsBlocked11": true,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBVolume on 11 Windows", "WBNew devices adding on 11 Windows", "WBBluetooth on 11 Windows", "WBSendToMonitorPanel" ]
+  },
+  {
+    "ServiceName": "WiaRpc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBScanner", "WBPrinter" ]
+  },
+  {
+    "ServiceName": "WinDefend",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WinHttpAutoProxySvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBProxy", "WBWIFI", "WBAntiZapret", "WBVPN" ]
+  },
+  {
+    "ServiceName": "Winmgmt",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WinRM",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "wisvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWindows Preinstallation Environment" ]
+  },
+  {
+    "ServiceName": "WlanSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBWIFI" ]
+  },
+  {
+    "ServiceName": "wlidsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Store" ]
+  },
+  {
+    "ServiceName": "wlpasvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WManSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "wmiApSrv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBPerformance Analysis" ]
+  },
+  {
+    "ServiceName": "WMPNetworkSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWindows Media Player" ]
+  },
+  {
+    "ServiceName": "workfolderssvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMetaLink", "WBLocal network" ]
+  },
+  {
+    "ServiceName": "WpcMonSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WPDBusEnum",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWindows Media Player" ]
+  },
+  {
+    "ServiceName": "WpnService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBYour Phone", "WBWindows Kiosk", "WBNotificationsWindows10", "WBPhoneLink" ]
+  },
+  {
+    "ServiceName": "wscsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBMicrosoft Store" ]
+  },
+  {
+    "ServiceName": "WSearch",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "wuauserv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WwanSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBUSB Modem" ]
+  },
+  {
+    "ServiceName": "XblAuthManager",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBXBOX" ]
+  },
+  {
+    "ServiceName": "XblGameSave",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBXBOX" ]
+  },
+  {
+    "ServiceName": "XboxGipSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBXBOX" ]
+  },
+  {
+    "ServiceName": "XboxNetApiSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBXBOX" ]
+  },
+  {
+    "ServiceName": "xbgm",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBXBOX" ]
+  },
+  {
+    "ServiceName": "AarSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BcastDVRUserService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BluetoothUserService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBBluetooth" ]
+  },
+  {
+    "ServiceName": "CaptureService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "cbdhsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWIN+SHIFT+S2", "WBExtended buffer WIN+V" ]
+  },
+  {
+    "ServiceName": "CDPUserSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBTimeline", "WBVirtual Desktops", "WBYour Phone", "WBNight Light", "WBPhoneLink" ]
+  },
+  {
+    "ServiceName": "ConsentUxUserSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CredentialEnrollmentManagerUserSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "DeviceAssociationBrokerSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBXBOX" ]
+  },
+  {
+    "ServiceName": "DevicePickerUserSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "DevicesFlowUserSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MessagingService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "OneSyncSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBMailWindows" ]
+  },
+  {
+    "ServiceName": "PimIndexMaintenanceSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBContacts" ]
+  },
+  {
+    "ServiceName": "PrintWorkflowUserSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBPrinter" ]
+  },
+  {
+    "ServiceName": "UdkUserSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UnistoreSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Store" ]
+  },
+  {
+    "ServiceName": "UserDataSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBMicrosoft Store" ]
+  },
+  {
+    "ServiceName": "WpnUserService",
+    "IsBlocked": false,
+    "IsBlocked11": true,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBYour Phone", "WBWindows Kiosk", "WBNetworkAndInternetInSettings", "WBWindows11Panel", "WBNvidiaApp", "WBNotificationsWindows10", "WBPhoneLink" ]
+  },
+  {
+    "ServiceName": "1394ohci",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "3ware",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ACPI",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AcpiDev",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "acpiex",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "acpipagr",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AcpiPmi",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "acpitime",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Acx01000",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ADP80XX",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AFD",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "WBWIFI" ]
+  },
+  {
+    "ServiceName": "afunix",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ahcache",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "amdgpio2",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "amdi2c",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AmdK8",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AmdPPM",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "amdsata",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "amdsbs",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "amdxata",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AppID",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "applockerfltr",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AppvStrm",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AppvVemgr",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AppvVfs",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "arcsas",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "AsyncMac",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "atapi",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "b06bdrv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "bam",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "WBEffinciencyModeTB" ]
+  },
+  {
+    "ServiceName": "BasicDisplay",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BasicRender",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "bcmfn2",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Beep",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "bindflt",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "bowser",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BthA2dp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BthEnum",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BthHFEnum",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BthLEEnum",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BthMini",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BTHMODEM",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BTHPORT",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BTHUSB",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "bttflt",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "buttonconverter",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CAD",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "cdfs",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "cdrom",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "cht4iscsi",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "cht4vbd",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CimFS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "circlass",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CldFlt",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CLFS",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CmBatt",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CNG",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "cnghwassist",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CompositeBus",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "condrv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CSC",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "dam",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Dfsc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "disk",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "dmvsc",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "drmkaud",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "DXGKrnl",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "e1i65x64",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ebdrv",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "EhStorClass",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "EhStorTcgDrv",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ErrDev",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "exfat",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "fastfat",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "fdc",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "FileCrypt",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "FileInfo",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Filetrace",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "flpydisk",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "FltMgr",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "FsDepends",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "fvevol",
+    "IsBlocked": true,
+    "IsBlocked11": true,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "GameInputSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "gencounter",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "genericusbfn",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "GPIOClx0101",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "GpuEnergyDrv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "HdAudAddService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "HDAudBus",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "HidBatt",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "HidBth",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "hidi2c",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "hidinterrupt",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "HidIr",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "hidspi",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "HidUsb",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "HpSAMD",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "HTTP",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBHttpServices" ]
+  },
+  {
+    "ServiceName": "hvcrash",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "hvservice",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "HwNClx0101",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "hwpolicy",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "hyperkbd",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "HyperVideo",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "i8042prt",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iagpio",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iai2c",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iaLPSS2i_GPIO2",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iaLPSS2i_GPIO2_BXT_P",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iaLPSS2i_GPIO2_CNL",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iaLPSS2i_GPIO2_GLK",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iaLPSS2i_I2C",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iaLPSS2i_I2C_BXT_P",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iaLPSS2i_I2C_CNL",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iaLPSS2i_I2C_GLK",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iaLPSSi_GPIO",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iaLPSSi_I2C",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iaStorAVC",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iaStorV",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ibbus",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "IndirectKmd",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "intelide",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "intelpep",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "intelpmax",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "intelppm",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iorate",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "IpFilterDriver",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "IPMIDRV",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "IPNAT",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "IPT",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "isapnp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "iScsiPrt",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ItSas35i",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "kbdclass",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "kbdhid",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "kbldfltr",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "kdnic",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "KSecDD",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "KSecPkg",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ksthunk",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "lltdio",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "LSI_SAS",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "LSI_SAS2i",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "LSI_SAS3i",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "LSI_SSS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "luafv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "mausbhost",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "mausbip",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MbbCx",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "megasas",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "megasas2i",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "megasas35i",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "megasr",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Microsoft_Bluetooth_AvrcpTransport",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "mlx4_bus",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MMCSS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Modem",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "monitor",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "mouclass",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "mouhid",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "mountmgr",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "mpsdrv",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MRxDAV",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "mrxsmb",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBNetworkFiles" ]
+  },
+  {
+    "ServiceName": "mrxsmb20",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MsBridge",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Msfs",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "msgpiowin32",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "mshidkmdf",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "mshidumdf",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "msisadrv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MSKSSRV",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MsLldp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MSPCLOCK",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MSPQM",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MsQuic",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MsRPC",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MsSecFlt",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "mssmbios",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "WBGTA", "WBRAGEMP", "WBRockstar Launcher" ]
+  },
+  {
+    "ServiceName": "MSTEE",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MTConfig",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Mup",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "WBNetworkFiles" ]
+  },
+  {
+    "ServiceName": "mvumis",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NativeWifiP",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ndfltr",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NDIS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "WBInternet" ]
+  },
+  {
+    "ServiceName": "NdisCap",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NdisImPlatform",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NdisTapi",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Ndisuio",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NdisVirtualBus",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NdisWan",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ndiswanlegacy",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NDKPing",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ndproxy",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Ndu",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NetAdapterCx",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NetBIOS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "NetBT",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "netvsc",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Npfs",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "npsvctrig",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "nsiproxy",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "WBNetworkState" ]
+  },
+  {
+    "ServiceName": "Ntfs",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Null",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "nvdimm",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "nvraid",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "nvstor",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Parport",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "partmgr",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "pci",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "pciide",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "pcmcia",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "pcw",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "pdc",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PEAUTH",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "percsas2i",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "percsas3i",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PktMon",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "pmem",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PNPMEM",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "portcfg",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PptpMiniport",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Processor",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Psched",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "QWAVEdrv",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Ramdisk",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RasAcd",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RasAgileVpn",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Rasl2tp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RasPppoe",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RasSstp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "rdbss",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "WBNetworkFiles" ]
+  },
+  {
+    "ServiceName": "rdpbus",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RDPDR",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RdpVideoMiniport",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "rdyboost",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ReFS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ReFSv1",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RFCOMM",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "rhproxy",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "rspndr",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "s3cap",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "sbp2port",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "scfilter",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "scmbus",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "sdbus",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SDFRd",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "sdstor",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SerCx",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SerCx2",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Serenum",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Serial",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "sermouse",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "sfloppy",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SgrmAgent",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SiSRaid2",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SiSRaid4",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SmartSAMD",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "smbdirect",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "spaceparser",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "spaceport",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SpatialGraphFilter",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SpbCx",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "srv2",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "srvnet",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "stexstor",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "storahci",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "storflt",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "stornvme",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "storqosflt",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "storufs",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "storvsc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "swenum",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Synth3dVsc",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Tcpip",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "WBInternet" ]
+  },
+  {
+    "ServiceName": "Tcpip6",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "tcpipreg",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "tdx",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Telemetry",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "terminpt",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "TPM",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "TsUsbFlt",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "TsUsbGD",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "tsusbhub",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "tunnel",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UASPStor",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UcmCx0101",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UcmTcpciCx0101",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UcmUcsiAcpiClient",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UcmUcsiCx0101",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Ucx01000",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBUsbControllers" ]
+  },
+  {
+    "ServiceName": "UdeCx",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "udfs",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UEFI",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UevAgentDriver",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Ufx01000",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UfxChipidea",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ufxsynopsys",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "umbus",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UmPass",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UrsChipidea",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UrsCx01000",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UrsSynopsys",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "usbaudio",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "usbaudio2",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "usbccgp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "usbcir",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "usbehci",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "usbhub",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "USBHUB3",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "usbohci",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "usbprint",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "usbser",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "USBSTOR",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "usbuhci",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "USBXHCI",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vdrvroot",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VerifierExt",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vhdmp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vhf",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Vid",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VirtualRender",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vm3dmp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vm3dmp-debug",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vm3dmp-stats",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vm3dmp_loader",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmbus",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VMBusHID",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmci",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmgid",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmhgfs",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VMMemCtl",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmmouse",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmrawdsk",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmusbmouse",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "volmgr",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "volmgrx",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "volsnap",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "volume",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vpci",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vsmraid",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vsock",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VSTXRAID",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vwifibus",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWIFI" ]
+  },
+  {
+    "ServiceName": "vwififlt",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WacomPen",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "wanarp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "wanarpv6",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "wcifs",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "wcnfs",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WdBoot",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Wdf01000",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WdFilter",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "wdiwifi",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBWIFI" ]
+  },
+  {
+    "ServiceName": "WdmCompanionFilter",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WdNisDrv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WFPLWFS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WIMMount",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WindowsTrustedRT",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WindowsTrustedRTProxy",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WinMad",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WinNat",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WINUSB",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WinVerbs",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WmiAcpi",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Wof",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WpdUpFltr",
+    "IsBlocked": true,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ws2ifsl",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WudfPf",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WUDFRd",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "xboxgip",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "xinputhid",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "dcsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBDeclaredConfiguration" ]
+  },
+  {
+    "ServiceName": "NPSMSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "P9RdrService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PenService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "FrameServerMonitor",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "webthreatdefsvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "webthreatdefusersvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "InventorySvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BthPan",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  }
+,
+  {
+    "ServiceName": "AcpiAudioCompositorInbox",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ADPSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "amdwps",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "bfs",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "BthHFAud",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "CDD",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "devmap",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "DisplayMux",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ExecutionContext",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "gameflt",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "GenPass",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "HgClientService",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "HidSpiCx",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "hns",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "hnswfpdriver",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "hpatchmon",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBHotpatchMonitoring" ]
+  },
+  {
+    "ServiceName": "Hsp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "hvsocketcontrol",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "I3CHost",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "IntelPMT",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "KslD",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "l1vhlwf",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "l2bridge",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "lunparser",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "lxss",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "McmSvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "midisrv",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MsQuicPrev",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MsSecCore",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "MsSecWfp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "nvagent",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "nvmedisk",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "P9Rdr",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "passthruparser",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "pcip",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PktMonApi",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PlutonHeci",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "PRM",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "pvhdparser",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ramparser",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "RoutePolicy",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SdcaHidInbox",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "SdcaMfdInbox",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "storvsp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ThermalFilter",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UCPD",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 4,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "uiomap",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "UnionFS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Usb4DeviceRouter",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Usb4HostRouter",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "usbvideo",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VfpExt",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 1,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vhdparser",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmbusproxy",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmbusr",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmcompute",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmms",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vmsmp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VMSNPXY",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VMSP",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VmsProxy",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VMSVSF",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "VMSVSP",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vpcivsp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "vwifimp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "whesvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Wificx",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WinAccelCx0101",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "wini3ctarget",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WinSetupMon",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 0,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "wtd",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "WBWebThreatDefense" ]
+  },
+  {
+    "ServiceName": "WUDFWpdFs",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "WUDFWpdMtp",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "wuqisvc",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "xusb22",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "Xvdd",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "ZTDNS",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "WBZeroTrustDns" ]
+  },
+  {
+    "ServiceName": "ZTHELPER",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 3,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "GamingServices",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  },
+  {
+    "ServiceName": "GamingServicesNet",
+    "IsBlocked": false,
+    "IsBlocked11": false,
+    "DefaultStartMode": 2,
+    "WillBrakeLoc": [ "" ]
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "id": "rust",
+  "version": "1.0.0",
+  "name": {
+    "en": "Rust game profile (mini-pack)",
+    "ru": "Игровой профиль Rust (мини-пак)"
+  },
+  "description": {
+    "en": "Optional first-class game mini-pack for Rust (Steam AppID 252490): EAC-safe Guard rule, safe builtin.rust profile and optional extended builtin.rust-competitive profile. Universal Windows optimization is unchanged.",
+    "ru": "Опциональный первоклассный игровой мини-пак для Rust (Steam AppID 252490): EAC-безопасное правило Guard, безопасный профиль builtin.rust и опциональный расширенный builtin.rust-competitive. Универсальная оптимизация Windows не меняется."
+  },
+  "author": "OptiVerf Team",
+  "license": "Proprietary",
+  "priority": 1100,
+  "minAppVersion": "1.0.0",
+  "dependsOn": [
+    { "id": "gaming", "version": ">=1.0.0" }
+  ],
+  "attribution": [
+    {
+      "repo": "https://github.com/reversedsolutions/OpenBoosterX",
+      "commit": "0bded86711aeeb6d458773cfdd75b09245175429",
+      "license": "MIT",
+      "author": "reversedsolutions",
+      "notes": "Сверка имён процессов RustClient.exe / Rust.exe по NameExeList.json и списку Cs2; Rust-специфичных твиков в OpenBoosterX нет — профиль и твики rust.* являются собственной проверяемой прослойкой OptiVerf."
+    }
+  ],
+  "tweaks": ["rust.tweaks.json"],
+  "profiles": ["rust.ovprofile.json", "rust-competitive.ovprofile.json"],
+  "resources": ["guard.rust.json", "guard.rust.legacy.json", "NOTICE.md"],
+  "changelog": "1.0.0 — безопасный и расширенный профили Rust, Guard-правила guard.rust / guard.rust-legacy, 5 твиков rust.*"
+}

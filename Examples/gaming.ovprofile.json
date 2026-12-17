@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0",
+  "id": "user.play",
+  "name": {"ru":"Игры без записи","en":"Games without capture"},
+  "extends":"builtin.safe",
+  "entries": {"gaming.dvr":"ON","gaming.capture":"ON"}
+}

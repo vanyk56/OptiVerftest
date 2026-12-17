@@ -1,0 +1,36 @@
+{
+  "id": "38b669583d59465e971d20c56b23f376",
+  "name": "builtin.rust",
+  "started": "2026-12-17T19:37:16.0284576+00:00",
+  "steps": [
+    {
+      "id": "rust.game-mode-on",
+      "target": "REG|HKCU\\Software\\Microsoft\\GameBar|AutoGameModeEnabled",
+      "before": "-",
+      "after": "D:1",
+      "source": "OptiVerf",
+      "risk": "Safe",
+      "reboot": false,
+      "status": "Restored",
+      "error": null
+    },
+    {
+      "id": "rust.gpu-preference",
+      "target": "REG|HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences|C:\\Steam\\steamapps\\common\\Rust\\RustClient.exe",
+      "before": "-",
+      "after": "S:GpuPreference=2;",
+      "source": "OptiVerf",
+      "risk": "Safe",
+      "reboot": false,
+      "status": "Restored",
+      "error": null
+    }
+  ],
+  "temporary": false,
+  "status": "Restored",
+  "error": null,
+  "finished": "2026-12-17T19:37:16.2196449+00:00",
+  "checksum": "558B1BD6D588A2F309491F41A58D9292C50EA4A33921BE53D36E5133B416CD70",
+  "user": "agent",
+  "version": "0.1.0"
+}

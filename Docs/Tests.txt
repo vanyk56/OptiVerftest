@@ -1,0 +1,87 @@
+PASS OpenBoosterX
+PASS Winutil
+PASS rust pack
+PASS 14+1 packs
+PASS writable catalog
+PASS no incomplete writable steps
+PASS presets
+PASS services
+PASS game index
+PASS builtin.safe dry-run
+PASS builtin.safe verify
+PASS builtin.safe idempotency
+PASS builtin.safe restore
+PASS builtin.gaming dry-run
+PASS builtin.gaming verify
+PASS builtin.gaming idempotency
+PASS builtin.gaming restore
+PASS builtin.maximum dry-run
+PASS builtin.maximum verify
+PASS builtin.maximum idempotency
+PASS builtin.maximum restore
+PASS builtin.quiet dry-run
+PASS builtin.quiet verify
+PASS builtin.quiet idempotency
+PASS builtin.quiet restore
+PASS builtin.privacy dry-run
+PASS builtin.privacy verify
+PASS builtin.privacy idempotency
+PASS builtin.privacy restore
+PASS builtin.clean dry-run
+PASS builtin.clean verify
+PASS builtin.clean idempotency
+PASS builtin.clean restore
+PASS builtin.work dry-run
+PASS builtin.work verify
+PASS builtin.work idempotency
+PASS builtin.work restore
+PASS builtin.rust dry-run
+PASS builtin.rust verify
+PASS builtin.rust idempotency
+PASS builtin.rust restore
+PASS builtin.rust-competitive dry-run
+PASS builtin.rust-competitive verify
+PASS builtin.rust-competitive idempotency
+PASS builtin.rust-competitive restore
+PASS inheritance
+PASS conflict
+PASS block conflict
+PASS merge identical
+PASS battery
+PASS Nagle skip
+PASS Nagle GUID
+PASS bad GUID
+PASS HAGS build
+PASS NoSupport W11
+PASS stale plan
+PASS fault after second write
+PASS failure rollback
+PASS crash between intent and verify
+PASS preserve external changes
+PASS retry rollback
+PASS per-tweak rollback
+PASS guard start
+PASS cooldown
+PASS relaunch
+PASS 5s restore
+PASS guard unplug
+PASS live guard session protected
+PASS guard orphan
+PASS profile persistence
+PASS cycle
+PASS path traversal
+PASS bad state
+PASS custom tweak
+PASS deny shell
+PASS writer lock
+PASS CSV, percentiles and stutter
+PASS bootstrap improved
+PASS bootstrap regressed
+PASS noise
+PASS short experiment
+PASS HTML encoding
+PASS search >1000
+PASS state round trips 257
+PASS WAL corruption detection
+PASS corrupt WAL blocks writes
+Passed 86 tests

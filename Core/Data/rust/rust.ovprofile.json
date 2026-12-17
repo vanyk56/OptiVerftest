@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "builtin.rust",
+  "name": {
+    "en": "Rust (safe)",
+    "ru": "Rust (безопасный)"
+  },
+  "description": {
+    "en": "Safe Rust game profile: High Performance power plan via Guard, per-app high-performance GPU preference and Windows Game Mode. No reboot, AC only, no service/task changes, no injection or game-file edits. Universal Windows optimization is kept intact.",
+    "ru": "Безопасный игровой профиль Rust: схема «Высокая производительность» через Guard, персональное предпочтение высокопроизводительного GPU и игровой режим Windows. Без перезагрузки, только от сети, без изменения служб/задач, без инъекций и правок файлов игры. Универсальная оптимизация Windows сохраняется."
+  },
+  "scope": "game",
+  "target": {
+    "processes": ["RustClient.exe", "Rust.exe"],
+    "title": "Rust",
+    "steamAppId": "252490",
+    "executable": "RustClient.exe"
+  },
+  "version": "1.0.0",
+  "author": "OptiVerf Team",
+  "appVersion": "1.0.0",
+  "options": {
+    "requireReboot": false,
+    "createRestorePoint": false,
+    "rollbackOnFailure": true,
+    "aggressiveness": "safe",
+    "onlyOnAc": true,
+    "anticheatSafe": true,
+    "guardRuleId": "guard.rust"
+  },
+  "entries": {
+    "rust.gpu-preference": "ON",
+    "rust.game-mode-on": "ON"
+  },
+  "packVersions": {
+    "rust": "1.0.0",
+    "gaming": "1.0.0"
+  }
+}

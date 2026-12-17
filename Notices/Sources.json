@@ -1,0 +1,263 @@
+[
+ {
+  "id": "openboosterx",
+  "url": "https://github.com/reversedsolutions/OpenBoosterX",
+  "version_or_commit": "2.4.2.4 / 0bded86",
+  "stack": "C# .NET 4.8 WPF",
+  "license": "MIT",
+  "role": "Эталон движка и контента BoosterX 2.4.2.4",
+  "counts": {
+   "cs": 2856,
+   "xaml": 209,
+   "json": 30,
+   "tweaks": 187,
+   "cleanup": 24,
+   "steps": 525,
+   "modules": 13,
+   "services_json": 740
+  },
+  "notes": "Расшифрованные JSON-твики, именованная структура, 872 файла Core/Models"
+ },
+ {
+  "id": "reginald",
+  "url": "https://github.com/Reginald-Blechman/BoosterX",
+  "version_or_commit": "2.2.1.0 / f773a97",
+  "stack": "C# WPF (deobf)",
+  "license": "нет файла лицензии",
+  "role": "Дополнительный срез BoosterX 2.2.1.0",
+  "counts": {
+   "cs": 895,
+   "xaml": 174,
+   "resources": 223
+  },
+  "notes": "Строки расшифрованы, 106+ ресурсов с магией 67af5b0270e400 (зашифрованы EAZFuscator)"
+ },
+ {
+  "id": "winutil",
+  "url": "https://github.com/ChrisTitusTech/winutil",
+  "version_or_commit": "fe3f370",
+  "stack": "PowerShell + JSON",
+  "license": "MIT",
+  "role": "Контент-пак: твики/фичи/приложения",
+  "counts": {
+   "ps1": 199,
+   "tweaks": 69,
+   "reg_entries": 121,
+   "features": 33,
+   "appx": 34,
+   "apps": null
+  },
+  "notes": "Registry+InvokeScript/UndoScript, 9 сервисных списков"
+ },
+ {
+  "id": "win11debloat",
+  "url": "https://github.com/Raphire/Win11Debloat",
+  "version_or_commit": "4e9da4c",
+  "stack": "PowerShell + .reg",
+  "license": "MIT",
+  "role": "Контент-пак: debloat, реестр-файлы",
+  "counts": {
+   "ps1": 140,
+   "reg": 252,
+   "features": 106,
+   "apps": 162,
+   "reg_headers": 379,
+   "reg_values": 755
+  },
+  "notes": "Все .reg в UTF-16; 92 фичи с .reg + undo"
+ },
+ {
+  "id": "sophia",
+  "url": "https://github.com/farag2/Sophia-Script-for-Windows",
+  "version_or_commit": "63e4ee4",
+  "stack": "PowerShell 5.1/7",
+  "license": "MIT",
+  "role": "Контент-пак: твики и функции",
+  "counts": {
+   "ps1": 30,
+   "psm1": 2,
+   "functions": 134
+  },
+  "notes": "301 New-ItemProperty, 125 Remove-ItemProperty, 170 уникальных путей реестра"
+ },
+ {
+  "id": "optimizer",
+  "url": "https://github.com/hellzerg/optimizer",
+  "version_or_commit": "061cb20",
+  "stack": "C# WinForms (.NET 4.x)",
+  "license": "GPL-3.0",
+  "role": "Контент/идеи: debloat, очистка, реестр",
+  "counts": {
+   "cs": 115,
+   "lines": 44219,
+   "templates": 4,
+   "reg": 12
+  },
+  "notes": "GPL: осторожно при закрытом коде; MainForm.Registry.cs, MainForm.CleanerLogic.cs, шаблоны"
+ },
+ {
+  "id": "winhance",
+  "url": "https://github.com/memstechtips/Winhance",
+  "version_or_commit": "26.12.09 / 05c24ae",
+  "stack": "C# .NET 10 WPF",
+  "license": "PolyForm Shield 1.0.0 (LICENSE.txt)",
+  "role": "Каталог 542 настроек + matrix-метаданные",
+  "counts": {
+   "cs": 1331,
+   "settings": 542,
+   "features": 13,
+   "groups": 75
+  },
+  "notes": "Лицензия не OSI: ограничения на конкурентов — использовать как справочник/данные"
+ },
+ {
+  "id": "rytunex",
+  "url": "https://github.com/rayenghanmi/RyTuneX",
+  "version_or_commit": "8461531",
+  "stack": "C# .NET 10 WinUI3",
+  "license": "AGPL-3.0",
+  "role": "Контент/идеи: глубокая очистка, политики, стресс-тест",
+  "counts": {
+   "cs": 83,
+   "xaml": 24,
+   "ps1": 1
+  },
+  "notes": "AGPL: закрытое использование требует внимания; OptimizeSystemHelper 254KB, PolicyHelper 113KB, DeepCleanEngine"
+ },
+ {
+  "id": "optimizerduck",
+  "url": "https://github.com/itsfatduck/optimizerDuck",
+  "version_or_commit": "2.30.0 / 41a2913",
+  "stack": "C# .NET 10 WPF",
+  "license": "GPL-3.0",
+  "role": "Эталон доменной модели оптимизаций",
+  "counts": {
+   "cs": 350,
+   "optimizations": 69,
+   "categories": 8
+  },
+  "notes": "DeclarativeOptimization, IOptimization, Condition, Risk/Tags, OperationRunner — лучший образец для нашего движка"
+ },
+ {
+  "id": "sparkle",
+  "url": "https://github.com/thedogecraft/sparkle",
+  "version_or_commit": "c9586b5",
+  "stack": "PowerShell + JSON",
+  "license": "GPL-3.0",
+  "role": "Контент-пак: 43 твика с apply/unapply",
+  "counts": {
+   "tweaks": 43,
+   "ps1": 84,
+   "json": 56
+  },
+  "notes": "meta.json: risk (safe/…), reversible, category; apply.ps1/unapply.ps1"
+ },
+ {
+  "id": "ofgb",
+  "url": "https://github.com/xM4ddy/OFGB",
+  "version_or_commit": "a2f3ecf",
+  "stack": "C# .NET 8 WPF",
+  "license": "Unlicense",
+  "role": "Референс: реклама в Windows (17 SetValue)",
+  "counts": {
+   "cs": 3,
+   "xaml": 3
+  },
+  "notes": "Маленький чистый пример registry-тумблера для рекламных ключей"
+ },
+ {
+  "id": "corecycler",
+  "url": "https://github.com/sp00n/corecycler",
+  "version_or_commit": "sparse (script 673KB, configs 10)",
+  "stack": "PowerShell",
+  "license": "CC BY-NC-SA 4.0",
+  "role": "Референс/скрипт: стресс-тест per-core (PBO/CO)",
+  "counts": {
+   "ps1": 3,
+   "configs": 10,
+   "script_kb": 673
+  },
+  "notes": "Некоммерческая лицензия! Только запуск как внешний инструмент или переписывание логики"
+ },
+ {
+  "id": "ryzenpbo",
+  "url": "https://github.com/lengmo23/RyzenPboStudio",
+  "version_or_commit": "1329f7a",
+  "stack": "C# .NET 8 WinForms + ZenStates-Core",
+  "license": "GPL-3.0",
+  "role": "PBO/CO: SMU, мониторинг, тесты, Cppc/Freq limits",
+  "counts": {
+   "cs": 177,
+   "mainform_kb": 170,
+   "readme_ru_kb": 29
+  },
+  "notes": "Свой RyzenSmu.cs, CppcLimit.cs, VoltageAlign.cs, HtfTestDialog.cs, MultiTest"
+ },
+ {
+  "id": "pboostudio",
+  "url": "https://github.com/BrightRaider/PboStudio",
+  "version_or_commit": "044c4dc",
+  "stack": "C# Avalonia + Rust 1.2.x",
+  "license": "GPL-3.0",
+  "role": "PBO/CO: CoreCycler-подобные тесты + SMU live tuning",
+  "counts": {
+   "cs": 232,
+   "rs": 76,
+   "tests": 31
+  },
+  "notes": "Двойная реализация C#/Rust; rust/crates/pbo-core tests vectors — ценно для валидации SMU-расчётов"
+ },
+ {
+  "id": "undervolty",
+  "url": "https://github.com/NessDan/Undervolty",
+  "version_or_commit": "212644b",
+  "stack": "PowerShell + C# (SmuCtl)",
+  "license": "MIT",
+  "role": "PBO2/CO: автоматический поиск per-core значений, дашборд, откат",
+  "counts": {
+   "ps1": 26,
+   "cs": 15,
+   "scripts_kb": 1240
+  },
+  "notes": "Start-OverclockFinder.ps1 264KB, SiliconPredictor.cs, Watchdog.ps1, Restore-SystemSettings.ps1, Install-BootOverclock.ps1"
+ },
+ {
+  "id": "presentmon",
+  "url": "https://github.com/GameTechDev/PresentMon",
+  "version_or_commit": "02aa098",
+  "stack": "C++ / C# / Python",
+  "license": "MIT",
+  "role": "Измерения: фрейм-тайм, презентации, ETW",
+  "counts": {
+   "cpp": 328,
+   "h": 484,
+   "cs": 3
+  },
+  "notes": "PresentMon CLI/сервис/CSV; интегрировать как внешний процесс или ETW-провайдер"
+ },
+ {
+  "id": "lhm",
+  "url": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
+  "version_or_commit": "920c782",
+  "stack": "C# .NET",
+  "license": "MPL-2.0",
+  "role": "Мониторинг: температуры, частоты, мощности, сенсоры",
+  "counts": {
+   "cs": 358
+  },
+  "notes": "LibreHardwareMonitorLib как NuGet/линк; MPL требует раскрывать изменения файлов библиотеки"
+ },
+ {
+  "id": "latencyguide",
+  "url": "https://github.com/denis-g/windows10-latency-optimization",
+  "version_or_commit": "0adb39f",
+  "stack": "Markdown + .reg",
+  "license": "нет файла лицензии",
+  "role": "База знаний: latency-твики и анти-твики",
+  "counts": {
+   "md": 16,
+   "reg": 4
+  },
+  "notes": "Цитировать как источник идей; тексты не копировать без атрибуции"
+ }
+]

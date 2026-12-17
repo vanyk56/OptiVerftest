@@ -1,0 +1,159 @@
+OptiVerf • Studio / 0.1.0
+Данные и дизайн из предоставленного архива OptiVerf_Super_TZ.zip
+Векторные контуры и значок OptiVerf © Vanyk56 / OptiVerf Team. Права на внешнее распространение требуют подтверждения.
+Структуры реестра, индексы служб, программ и прочие метаданные адаптированы из OpenBoosterX, Winutil, Win11Debloat, Sophia. Тексты MIT рядом.
+Sources.json — список исследованных проектов из исходного ТЗ. Присутствие в нём не означает включение в продукт.
+PresentMon и SCEWIN не распространяются. Приложение не устанавливает драйверы.
+Компоненты MPL поставляются без модификаций. Исходные коды с идентификаторами коммитов перечислены ниже. Текст MPL — 17_lhm.txt.
+Список пакетов собран по deps.json. Некоторые платформенные зависимости присутствуют только в манифестах.
+
+Avalonia.Angle.Windows.Natives/2.1.25547.20250602  /  LICENSE
+Copyright 2013-2025 © The AvaloniaUI Project
+https://github.com/AvaloniaUI/angle//tree/cb8b4e1307a9d8f5ff56b8c5973bea4158ffead8
+https://www.nuget.org/packages/Avalonia.Angle.Windows.Natives/2.1.25547.20250602
+
+Avalonia.Desktop/11.3.18  /  MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://github.com/AvaloniaUI/Avalonia//tree/aa4265a99041adead000bda1cd6a51857e3b1bf1
+https://www.nuget.org/packages/Avalonia.Desktop/11.3.18
+
+Avalonia.FreeDesktop/11.3.18  /  MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://github.com/AvaloniaUI/Avalonia//tree/aa4265a99041adead000bda1cd6a51857e3b1bf1
+https://www.nuget.org/packages/Avalonia.FreeDesktop/11.3.18
+
+Avalonia.Native/11.3.18  /  MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://github.com/AvaloniaUI/Avalonia//tree/aa4265a99041adead000bda1cd6a51857e3b1bf1
+https://www.nuget.org/packages/Avalonia.Native/11.3.18
+
+Avalonia.Remote.Protocol/11.3.18  /  MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://github.com/AvaloniaUI/Avalonia//tree/aa4265a99041adead000bda1cd6a51857e3b1bf1
+https://www.nuget.org/packages/Avalonia.Remote.Protocol/11.3.18
+
+Avalonia.Skia/11.3.18  /  MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://github.com/AvaloniaUI/Avalonia//tree/aa4265a99041adead000bda1cd6a51857e3b1bf1
+https://www.nuget.org/packages/Avalonia.Skia/11.3.18
+
+Avalonia.Themes.Fluent/11.3.18  /  MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://github.com/AvaloniaUI/Avalonia//tree/aa4265a99041adead000bda1cd6a51857e3b1bf1
+https://www.nuget.org/packages/Avalonia.Themes.Fluent/11.3.18
+
+Avalonia.Win32/11.3.18  /  MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://github.com/AvaloniaUI/Avalonia//tree/aa4265a99041adead000bda1cd6a51857e3b1bf1
+https://www.nuget.org/packages/Avalonia.Win32/11.3.18
+
+Avalonia.X11/11.3.18  /  MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://github.com/AvaloniaUI/Avalonia//tree/aa4265a99041adead000bda1cd6a51857e3b1bf1
+https://www.nuget.org/packages/Avalonia.X11/11.3.18
+
+Avalonia/11.3.18  /  MIT
+Copyright 2013-2026 © The AvaloniaUI Project
+https://github.com/AvaloniaUI/Avalonia//tree/aa4265a99041adead000bda1cd6a51857e3b1bf1
+https://www.nuget.org/packages/Avalonia/11.3.18
+
+BlackSharp.Core/1.0.7  /  MPL-2.0
+Florian K.
+https://github.com/Blacktempel/BlackSharp/tree/c70b735c6cec123ee8a046ac4a0bc6c606f52cf0
+https://www.nuget.org/packages/BlackSharp.Core/1.0.7
+
+DiskInfoToolkit/1.1.2  /  MPL-2.0
+Florian K.
+https://github.com/Blacktempel/DiskInfoToolkit/tree/25319eae5781e75bcf141e844ceab2afe94d40ea
+https://www.nuget.org/packages/DiskInfoToolkit/1.1.2
+
+HarfBuzzSharp.NativeAssets.Win32/8.3.1.1  /  MIT
+© Microsoft Corporation. All rights reserved.
+https://go.microsoft.com/fwlink/?linkid=868515
+https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.Win32/8.3.1.1
+
+HarfBuzzSharp/8.3.1.1  /  MIT
+© Microsoft Corporation. All rights reserved.
+https://go.microsoft.com/fwlink/?linkid=868515
+https://www.nuget.org/packages/HarfBuzzSharp/8.3.1.1
+
+HidSharp/2.6.4  /  LICENSE.txt
+Copyright 2010-2025 James Bellinger
+https://software.seekye.com/hidsharp
+https://www.nuget.org/packages/HidSharp/2.6.4
+
+LibreHardwareMonitorLib/0.9.6  /  MPL-2.0
+LibreHardwareMonitor
+https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/tree/3d331e3370efb858411f19511373eff65a218701
+https://www.nuget.org/packages/LibreHardwareMonitorLib/0.9.6
+
+MicroCom.Runtime/0.11.0  /  MIT
+Copyright 2021 © Nikita Tsukanov
+https://github.com/kekekeks/MicroCom
+https://www.nuget.org/packages/MicroCom.Runtime/0.11.0
+
+Microsoft.NETCore.App.Runtime.win-x64/10.0.16  /  MIT
+© Microsoft Corporation. All rights reserved.
+https://github.com/dotnet/dotnet/tree/70751fcf866e05a69b085a8d9e233b5da81aef80
+https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.16
+
+Mono.Posix.NETStandard/1.0.0  /  https://go.microsoft.com/fwlink/?linkid=869050
+© Microsoft Corporation. All rights reserved.
+https://go.microsoft.com/fwlink/?linkid=869051
+https://www.nuget.org/packages/Mono.Posix.NETStandard/1.0.0
+
+RAMSPDToolkit-NDD/1.4.2  /  MPL-2.0
+Florian K.
+https://github.com/Blacktempel/RAMSPDToolkit/tree/3b47b960e0830fef344624ad5e389675d5f0a1ce
+https://www.nuget.org/packages/RAMSPDToolkit-NDD/1.4.2
+
+SkiaSharp.NativeAssets.Win32/2.88.9  /  MIT
+© Microsoft Corporation. All rights reserved.
+https://github.com/mono/SkiaSharp/tree/9699cdf046a989423a5e5eca68e7fd813486d81c
+https://www.nuget.org/packages/SkiaSharp.NativeAssets.Win32/2.88.9
+
+SkiaSharp/2.88.9  /  MIT
+© Microsoft Corporation. All rights reserved.
+https://github.com/mono/SkiaSharp/tree/9699cdf046a989423a5e5eca68e7fd813486d81c
+https://www.nuget.org/packages/SkiaSharp/2.88.9
+
+System.CodeDom/10.0.2  /  MIT
+© Microsoft Corporation. All rights reserved.
+https://github.com/dotnet/dotnet/tree/44525024595742ebe09023abe709df51de65009b
+https://www.nuget.org/packages/System.CodeDom/10.0.2
+
+System.IO.Ports/10.0.3  /  MIT
+© Microsoft Corporation. All rights reserved.
+https://github.com/dotnet/dotnet/tree/c2435c3e0f46de784341ac3ed62863ce77e117b4
+https://www.nuget.org/packages/System.IO.Ports/10.0.3
+
+System.Management/10.0.2  /  MIT
+© Microsoft Corporation. All rights reserved.
+https://github.com/dotnet/dotnet/tree/44525024595742ebe09023abe709df51de65009b
+https://www.nuget.org/packages/System.Management/10.0.2
+
+Tmds.DBus.Protocol/0.21.3  /  MIT
+Tom Deseyn
+https://github.com/tmds/Tmds.DBus/tree/8cb04f66c330b64244e996ff68f685f27f7381a0
+https://www.nuget.org/packages/Tmds.DBus.Protocol/0.21.3
+
+Для перечисленных выше зависимостей MIT применим следующий текст с соответствующими строками copyright.
+
+MIT License
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

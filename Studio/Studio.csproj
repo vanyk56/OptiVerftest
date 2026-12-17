@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Core/Core.csproj" />
+  </ItemGroup>
+  <PropertyGroup>
+    <AssemblyName>OptiVerf.Studio</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <OutputType>WinExe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.18" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.18" />
+    <AvaloniaResource Include="app.ico" />
+    <AvaloniaResource Include="logo.png" />
+  </ItemGroup>
+</Project>

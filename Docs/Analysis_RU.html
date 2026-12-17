@@ -1,0 +1,319 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OptiVerf · Разбор ТЗ</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 5% 90px;max-width:1260px;background:#0c101c;color:#ecf0ff;font:16px/1.53 Segoe UI,system-ui,sans-serif}
+h1{font-size:clamp(34px,6vw,65px);letter-spacing:-.04em;line-height:1.04;margin:20px 0}h2{font-size:27px;line-height:1.25;margin-top:48px}h3{margin-bottom:5px;font-size:19px}strong,summary,b{color:#90ddff}p{color:#c3cee2;max-width:95ch}small{color:#ffb6df;letter-spacing:.08em}a{color:#90ddff;text-decoration:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.cards div,details,article{background:#161c2d;border:1px solid #303b52;border-radius:16px;padding:18px;margin:6px 0}strong{font-size:32px;display:block}details>summary{cursor:pointer}article{background:linear-gradient(112deg,#183147,#30203b)}
+article p{color:white}input,select{padding:10px 12px;color:inherit;border:1px solid #596783;background:#1a2032;border-radius:8px;font-size:15px;max-width:100%}input{width:330px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0;align-items:center}table{border-collapse:collapse;width:100%;font-size:14px}td{padding:13px 10px 13px 0;border-top:1px solid #343e56;vertical-align:top}td:first-child{width:96px;color:#c2d4f7}td:last-child{width:125px}em{color:#fac2df;font-style:normal}.ok{color:#8defca}.abs{color:#ffb3af}.part{color:#ffe0ac}tr[hidden],details[hidden]{display:none}
+@media(max-width:580px){td{display:block;width:auto!important;padding:4px 0;border:0}tr{display:block;border-top:1px solid #485067;padding:10px 0}}
+@media print{body,article,details,.cards div{background:white;color:black}body *{color:black!important}nav{display:none}tr{break-inside:avoid}}
+</style>
+<small>OPTIVERF  /  STUDIO   ·   0.1.0   /   WINDOWS x64</small>
+<h1>Разбор технического задания</h1>
+<p>Архив содержит исследования и демонстрационный интерфейс. Новая сборка использует .NET 10 и Avalonia 11. Для первой проверки предусмотрена отдельная песочница. Приёмка версии 1.0 не завершена.</p>
+<div class="cards"><div><strong>6 837</strong>файлов в архиве</div><div><strong>14</strong>документов ТЗ</div><div><strong>189</strong>требований FR</div><div><strong>115 / 761</strong>записей с применением</div></div>
+<nav><a href="#fr">Все требования</a> · <a href="#accept">Сценарии приёмки</a> · <a href="#qa">Проверки</a></nav>
+<article><h3>Граница выпуска</h3><p>Требования охватывают 30 групп, 20 нефункциональных критериев и испытания на нескольких версиях Windows и реальном оборудовании. В документе 11 на этот объём отведено 19–20 недель для команды из шести человек. Ни один стендовый сценарий ниже не считается принятым на основании имитации.</p></article>
+<h2>Что обнаружено при разборе</h2>
+<p>В каталоге sources находятся 18 подборок исходников. Таблица из 2 814 операций содержит повторы, варианты состояний и ссылки на скрипты. Прямой запуск строк таблицы нарушил бы требование об обратимости. Импортёр читает данные, нормализует их и выделяет проверяемые операции. Референсный EXE не входит в новую сборку.</p>
+<p>В исходных таблицах FR отмечено 93 MUST, 73 SHOULD и 23 COULD. Сводка MoSCoW местами отличается. Например, FR-05.4 в таблице имеет приоритет SHOULD, а в сводке входит также в MUST. В матрице используются приоритеты самих строк.</p>
+<p>Документ 00 предусматривает информационный BIOS в первой версии. Документы 08 и 11 дополнительно описывают запись прошивки и её проверку после перезапуска. В этой версии BIOS доступен только для чтения. Запись SMU, регулировка напряжения и автоматический разгон не включены. Нужны оборудование, разрешённый драйвер и стенд восстановления.</p>
+<p>Вместо постоянной службы LocalSystem используется одноразовый процесс с UAC и фиксированным списком целей. Это ограничивает время жизни повышенных прав. Нет защищённого канала named pipe, общей блокировки разных учётных записей и восстановления до входа пользователя. Сборка не подписана. Контрольные суммы выявляют повреждение файлов, но не подтверждают автора.</p>
+<p>Установки из WinHance, GPL и AGPL не импортируются как исполняемый контент. Для распространения нужны проверка прав на оформление Vanyk56, лицензий зависимостей и отдельная проверка внешних утилит. Реестр источников находится в Notices.</p>
+<h2 id="fr">Функциональные требования</h2>
+<p>«Есть в коде» означает реализованное поведение без подтверждения на Windows. «Частично» отмечает сокращённый охват. «Нет» означает, что запрошенный механизм отсутствует. Подробности указаны в начале каждой группы.</p>
+<nav><input id="q" placeholder="Например, FR-05 или откат"><select id="p"><option value="">Любой приоритет</option><option>MUST</option><option>SHOULD</option><option>COULD</option></select><select id="s"><option value="">Любой статус</option><option>Есть в коде</option><option>Частично</option><option>Нет</option></select><b id="total">189</b></nav><section id="matrix">
+<details><summary>FR-01 · Ядро исполнения твиков (Tweak Engine)</summary><p>Core/Engine.cs строит план и сверяет значения перед записью. При конфликте останавливается. Условия ограничены сборкой ОС, питанием, отдельными флагами и параметрами. Политика ошибки одна — откат. Произвольные скрипты не исполняются.</p><table>
+<tr><td>FR-01.1<br>MUST</td><td>Движок загружает твики из JSON-паков по версионированной схеме (см. 02_DOMAIN_MODEL_AND_SCHEMA_RU.md), валидирует схему и семантику (дубли, обязательные поля, типы)</td><td class="part">Частично</td></tr>
+<tr><td>FR-01.2<br>MUST</td><td>Движок поддерживает состояния значений: ON, OFF, DEFAULT, OPTIMAL, BEST, CUSTOM (произвольное), а также «несколько значений на состояние» (как в BoosterX Values[].ValueTypes[])</td><td class="part">Частично</td></tr>
+<tr><td>FR-01.3<br>MUST</td><td>Движок строит План (dry-run): список конкретных операций, целевые пути/ключи/значения, порядок, зависимости, конфликты, предупреждения, требования к перезагрузке</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-01.4<br>MUST</td><td>Движок поддерживает условия применимости (ОС, build-диапазон, редакция, железо: AMD/NVIDIA/Intel, ноутбук/ПК, VBS, HDD/SSD, наличие приложения, дуалбут, язык/регион, пользовательские условия)</td><td class="part">Частично</td></tr>
+<tr><td>FR-01.5<br>MUST</td><td>Движок разрешает зависимости (requires, conflictsWith, recommendedWith) и конфликты «тот же путь+значение — разные значения» с детерминированной политикой (по приоритету/источнику/пользователю)</td><td class="part">Частично</td></tr>
+<tr><td>FR-01.6<br>MUST</td><td>Движок идемпотентен: повторное применение активного твика не создаёт лишних изменений и не ломает журнал</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-01.7<br>MUST</td><td>Каждый шаг выполняется через провайдер; при ошибке шага — настраиваемая политика (AbortTransaction, ContinueAndReport, AskUser)</td><td class="part">Частично</td></tr>
+<tr><td>FR-01.8<br>MUST</td><td>Движок пишет журнал операций с исходными значениями ДО изменения (WAL), поддерживает crash-recovery и откат сессии/твика/всего</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-01.9<br>MUST</td><td>Движок поддерживает Detecting: активен ли твик (полное/частичное/неизвестно), с учётом всех шагов</td><td class="part">Частично</td></tr>
+<tr><td>FR-01.10<br>MUST</td><td>Движок умеет выполнять «не-declarative» шаги через встроенные скрипты (PowerShell/BAT/CMD) с таймаутом, захватом вывода и кодом возврата, в безопасном окружении</td><td class="abs">Нет</td></tr>
+<tr><td>FR-01.11<br>SHOULD</td><td>Движок поддерживает «пост-действия»: перезапуск Explorer, применение gpupdate, регистрация изменений до перезагрузки, отложенные операции</td><td class="abs">Нет</td></tr>
+<tr><td>FR-01.12<br>SHOULD</td><td>Движок поддерживает «пакетный» и «пошаговый» режимы, отмену длинной операции, прогресс</td><td class="abs">Нет</td></tr>
+<tr><td>FR-01.13<br>COULD</td><td>Движок поддерживает хуки/плагины провайдеров (внешние сборки)</td><td class="abs">Нет</td></tr>
+</table></details>
+<details><summary>FR-02 · Каталог твиков и контент-паки</summary><p>Tools/import.py строит индекс из материалов с разрешённым переиспользованием. 761 запись, 115 с провайдером записи. Группы встроены в сборку. Обновление паков по сети не реализовано.</p><table>
+<tr><td>FR-02.1<br>MUST</td><td>Каталог с поиском, фильтрами (пак, категория, риск, состояние, ОС, теги, «только применимые», «только изменённые»), сортировкой и группировкой</td><td class="part">Частично</td></tr>
+<tr><td>FR-02.2<br>MUST</td><td>Каждый твик показывает: название, описание, категорию, риск, теги, источник/атрибуцию, «что сломается»/побочные эффекты, требования перезагрузки, текущее состояние, конфликты</td><td class="part">Частично</td></tr>
+<tr><td>FR-02.3<br>MUST</td><td>Паки устанавливаются/обновляются/отключаются; встроенные (bundled) и пользовательские; проверка целостности (hash) и подпись (SHOULD)</td><td class="part">Частично</td></tr>
+<tr><td>FR-02.4<br>MUST</td><td>Базовый набор паков: Core, Privacy/Telemetry, Performance/Latency, Gaming, Debloat, Services, Network, Power, Appearance/UX, Security, Cleanup, AI/Recall, PBO; опциональный мини-пак rust (профили builtin.rust / builtin.rust-competitive, твики rust.*, Guard-правила guard.rust / guard.rust-legacy)</td><td class="part">Частично</td></tr>
+<tr><td>FR-02.5<br>SHOULD</td><td>Импорт внешних источников: BoosterX JSON (OpenBoosterX-формат), winutil tweaks.json/feature.json, Win11Debloat Features.json+.reg, Sparkle meta.json+скрипты, Winhance catalog.json (через адаптеры/CLI-импортёр)</td><td class="part">Частично</td></tr>
+<tr><td>FR-02.6<br>MUST</td><td>Отображение атрибуции и лицензий пака в UI и отчётах</td><td class="part">Частично</td></tr>
+<tr><td>FR-02.7<br>SHOULD</td><td>Версионирование паков, changelog, откат пака к предыдущей версии</td><td class="abs">Нет</td></tr>
+<tr><td>FR-02.8<br>MUST</td><td>«Мои твики»: пользовательские JSON-твики в отдельном паке, валидация при сохранении</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-03 · Detect / оценка состояния и «здоровье»</summary><p>Detect сравнивает целевое состояние с прочитанным. Индекс отражает долю выполненных рекомендаций из восьми доступных проверок. Общего кэша с инвалидацией нет.</p><table>
+<tr><td>FR-03.1<br>MUST</td><td>Детект состояния твика: Active, Inactive, Partial, NotApplicable, Unknown + причина</td><td class="part">Частично</td></tr>
+<tr><td>FR-03.2<br>MUST</td><td>Детект выполняется асинхронно/параллельно с прогрессом и не блокирует UI; результат кэшируется до инвалидации</td><td class="part">Частично</td></tr>
+<tr><td>FR-03.3<br>SHOULD</td><td>«Скан системы»: сводка по категориям — что уже оптимизировано, что рекомендовано, что конфликтует</td><td class="part">Частично</td></tr>
+<tr><td>FR-03.4<br>COULD</td><td>Оценка «индекса оптимизации» (0–100) по взвешенным категориям с прозрачной формулой</td><td class="part">Частично</td></tr>
+<tr><td>FR-03.5<br>SHOULD</td><td>Детект внешних изменений (пользователь/обновление Windows изменили значение) — пометка «изменено извне»</td><td class="part">Частично</td></tr>
+<tr><td>FR-03.6<br>MUST</td><td>При невозможности детекта (недоступный ключ/служба/права) — Unknown с диагностикой, не падать</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-04 · Профили, пресеты, быстрая оптимизация</summary><p>Семь универсальных и два профиля Rust, наследование, редактор JSON, дублирование, локальный импорт и экспорт. Внешнего сервиса обмена нет.</p><table>
+<tr><td>FR-04.1<br>MUST</td><td>Профиль = именованный набор tweakId → state (+ параметры провайдеров); хранится в JSON, поддерживает наследование/базу</td><td class="part">Частично</td></tr>
+<tr><td>FR-04.2<br>MUST</td><td>Встроенные пресеты: «Безопасный», «Игровой», «Максимум производительности», «Тишина/Энергосбережение», «Приватность», «Чистая система», «Рабочая станция»; встроенные игровые профили: Rust — безопасный builtin.rust (EAC-safe, без перезагрузки, только от сети) и расширенный builtin.rust-competitive (вручную)</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-04.3<br>MUST</td><td>«Быстрая оптимизация»: выбор сценария → предпросмотр (сколько твиков, какие риски, что требует перезагрузки) → применение</td><td class="part">Частично</td></tr>
+<tr><td>FR-04.4<br>MUST</td><td>Пользовательские профили: создание, редактирование, дублирование, удаление, экспорт/импорт (в т.ч. с сайтом-шарингом / файлом .ovprofile)</td><td class="part">Частично</td></tr>
+<tr><td>FR-04.5<br>MUST</td><td>Применение профиля = план из выбранных состояний; конфликты показываются до применения</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-04.6<br>MUST</td><td>«Откатить профиль» = откат всех транзакций, привязанных к профилю (по журналу)</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-04.7<br>SHOULD</td><td>Профили для конкретных игр (per-game overrides) для Game Guard, включая встроенные builtin.rust / builtin.rust-competitive (Rust, Steam AppID 252490)</td><td class="part">Частично</td></tr>
+<tr><td>FR-04.8<br>SHOULD</td><td>Пресеты-«паки» для разных типов железа (AMD/NVIDIA/ноутбук)</td><td class="abs">Нет</td></tr>
+</table></details>
+<details><summary>FR-05 · Безопасность: бэкап, откат, транзакции, восстановление</summary><p>Временный файл, Flush(true), замена файла, SHA-256, проверка и обратная запись. Блокировка действует для одного хранилища. Для HAGS перед изменением запрашивается точка восстановления. Поддержаны отдельные типы значений и объектов. Удаление пустых созданных веток реестра не гарантируется.</p><table>
+<tr><td>FR-05.1<br>MUST</td><td>Перед первой модификацией в транзакции — снимок исходного состояния цели (реестр: existence, type, value; служба: start type, state; задача: XML; файл: backup-copy; Appx: манифест; питание: GUID схемы; устройство: статус; MDM: значение)</td><td class="part">Частично</td></tr>
+<tr><td>FR-05.2<br>MUST</td><td>Журнал транзакций WAL: запись намерения → выполнение → подтверждение; восстановление незавершённых при старте</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-05.3<br>MUST</td><td>Откат: по твику, по сессии, по профилю, по дате, «всё»; точечный выбор записей журнала</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-05.4<br>SHOULD</td><td>Точка восстановления системы (System Restore) перед крупными/рискованными операциями (настраиваемо, с проверкой доступности)</td><td class="part">Частично</td></tr>
+<tr><td>FR-05.5<br>SHOULD</td><td>Экспорт/импорт бэкапа (архив с журналом и снимками) для переноса/диагностики</td><td class="abs">Нет</td></tr>
+<tr><td>FR-05.6<br>MUST</td><td>«Что сломается»: список побочных эффектов твика на основании метаданных и правил; суммарно по плану</td><td class="part">Частично</td></tr>
+<tr><td>FR-05.7<br>MUST</td><td>Безопасный режим отката: --safe-reset / кнопка «Аварийный откат» (работает даже при повреждённом UI/паке)</td><td class="part">Частично</td></tr>
+<tr><td>FR-05.8<br>MUST</td><td>Защита от повторного/конкурентного изменения: блокировки на уровне целей (path+value) и глобальный мьютекс транзакций</td><td class="part">Частично</td></tr>
+<tr><td>FR-05.9<br>SHOULD</td><td>Режимы «сухой прогон», «применить, но не перезапускать», «отложить до перезагрузки»</td><td class="part">Частично</td></tr>
+<tr><td>FR-05.10<br>MUST</td><td>История: каждая транзакция с временем, пользователем, версией пака, списком шагов, результатом, diff «до/после»</td><td class="part">Частично</td></tr>
+<tr><td>FR-05.11<br>SHOULD</td><td>Ограничение размера/ротация журналов и бэкапов; хранение последних N сессий (по умолчанию 50) с настройкой</td><td class="part">Частично</td></tr>
+<tr><td>FR-05.12<br>MUST</td><td>Восстановление служб/задач/устройств до исходного состояния с учётом зависимостей и порядка</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-06 · Debloat и управление приложениями</summary><p>Список установленных приложений, справочник Win11Debloat, 14 кандидатов для текущего пользователя. Требуется совпадающий подписанный .appx. При откате приложение устанавливается заново. Данные не архивируются. Нет операций с образом системы.</p><table>
+<tr><td>FR-06.1<br>MUST</td><td>Каталог Appx/MSIX-пакетов (установленных и provisioned) с группировкой (Microsoft, OEM, игры, утилиты), размером, описанием</td><td class="part">Частично</td></tr>
+<tr><td>FR-06.2<br>MUST</td><td>Удаление выбранных Appx для текущего пользователя и/или всех пользователей (Remove-AppxPackage, Remove-AppxProvisionedPackage) с записью манифеста для восстановления</td><td class="part">Частично</td></tr>
+<tr><td>FR-06.3<br>SHOULD</td><td>Восстановление удалённых Appx (из сохранённого манифеста через Store/winget/URL)</td><td class="part">Частично</td></tr>
+<tr><td>FR-06.4<br>SHOULD</td><td>Удаление/отключение компонентов Windows (DISM features: Recall, Copilot, IE, WMP, Hyper-V, Sandbox и др.) с откатом</td><td class="abs">Нет</td></tr>
+<tr><td>FR-06.5<br>SHOULD</td><td>Удаление/отключение Edge, OneDrive, Xbox-компонентов, Teams и т.п. — отдельные «debloat-модули» (с рисками и предупреждениями)</td><td class="abs">Нет</td></tr>
+<tr><td>FR-06.6<br>SHOULD</td><td>Пресеты debloat (Win11Debloat-подобные: Default, Minimal, Gaming, OEM) с предпросмотром списка приложений</td><td class="abs">Нет</td></tr>
+<tr><td>FR-06.7<br>SHOULD</td><td>Каталог 162+ Appx из Win11Debloat/Winutil с локализованными описаниями (атрибуция)</td><td class="part">Частично</td></tr>
+<tr><td>FR-06.8<br>COULD</td><td>«Повторная установка» через winget/Store: рекомендации</td><td class="abs">Нет</td></tr>
+</table></details>
+<details><summary>FR-07 · Управление службами Windows</summary><p>WMI и справочник 740 служб. Изменение запуска и состояния для шести служб из списка допуска. Проверяются активные зависимости при остановке. Полного графа зависимостей и пресетов нет.</p><table>
+<tr><td>FR-07.1<br>MUST</td><td>Список всех служб (740+ из allServices.json + фактические) с описанием, состоянием, типом запуска, зависимостями, размером/потреблением (если доступно)</td><td class="part">Частично</td></tr>
+<tr><td>FR-07.2<br>MUST</td><td>Смена типа запуска (Auto/Manual/Disabled → Auto/Manual/Disabled/ManualTrigger) и запуск/остановка с откатом</td><td class="part">Частично</td></tr>
+<tr><td>FR-07.3<br>MUST</td><td>Пользовательские пресеты служб (Default/Gaming/Safe/Extreme) с предпросмотром и предупреждениями</td><td class="abs">Нет</td></tr>
+<tr><td>FR-07.4<br>MUST</td><td>Зависимости: предупреждать при отключении службы, от которой зависят другие; защита критических служб (WinDefend, RpcSs, DcomLaunch, ...), запрет отключения без явного подтверждения</td><td class="part">Частично</td></tr>
+<tr><td>FR-07.5<br>SHOULD</td><td>«Что использует службу» и «какие твики/приложения затронуты»</td><td class="abs">Нет</td></tr>
+<tr><td>FR-07.6<br>MUST</td><td>Откат всех служб разом/по сессии</td><td class="part">Частично</td></tr>
+<tr><td>FR-07.7<br>SHOULD</td><td>Планирование отложенных действий (перезагрузка)</td><td class="abs">Нет</td></tr>
+</table></details>
+<details><summary>FR-08 · Автозагрузка, задачи, фоновые процессы</summary><p>Автозагрузка доступна для чтения. Состояние трёх заданий можно менять через план. Произвольное управление заданиями и экспорт XML отсутствуют.</p><table>
+<tr><td>FR-08.1<br>MUST</td><td>Автозагрузка: реестр (Run/RunOnce HKLM/HKCU, WOW6432Node), Startup-папки, задачи планировщика с триггером logon/boot, UWP StartupTask — включение/отключение/удаление с откатом</td><td class="part">Частично</td></tr>
+<tr><td>FR-08.2<br>MUST</td><td>Планировщик задач: список задач (включая Microsoft\Windows), включение/отключение/удаление/создание/изменение, «затронутые твики»</td><td class="part">Частично</td></tr>
+<tr><td>FR-08.3<br>SHOULD</td><td>Фоновые процессы: список процессов с CPU/IO/памятью, «что запускает», рекомендации по отключению (по базам BoosterX)</td><td class="abs">Нет</td></tr>
+<tr><td>FR-08.4<br>COULD</td><td>Управление контекстным меню и shell-расширениями (базово: блокировка/удаление, как Context Menu Editor BoosterX)</td><td class="abs">Нет</td></tr>
+<tr><td>FR-08.5<br>COULD</td><td>IFEO (Image File Execution Options) и приоритеты процессов (базово)</td><td class="abs">Нет</td></tr>
+</table></details>
+<details><summary>FR-09 · Очистка диска (CleanUp)</summary><p>Проверяются только обычные файлы .tmp старше семи дней в корне LocalAppData\Temp. Исключаются защищённые и занятые файлы. Удаление необратимо. В интерфейсе до 200 кандидатов.</p><table>
+<tr><td>FR-09.1<br>MUST</td><td>Сканер «безопасных» и «расширенных» зон очистки: Temp, кэши браузеров (опционально), Windows Update cache, Delivery Optimization, LOG-файлы, дампы, prefetch, кэш шрифтов, thumbnails, recycle bin; с подсчётом размера до удаления</td><td class="part">Частично</td></tr>
+<tr><td>FR-09.2<br>SHOULD</td><td>Категории очистки из BoosterX CleanUp.json (24 категории: PrivacyTracesClean, Registry и др.) как база</td><td class="part">Частично</td></tr>
+<tr><td>FR-09.3<br>MUST</td><td>Предпросмотр списка файлов/объёмов, выборочная очистка, отчёт об освобождённом месте</td><td class="part">Частично</td></tr>
+<tr><td>FR-09.4<br>SHOULD</td><td>Очистка реестра (битые/неиспользуемые ключи) — осторожно, с бэкапом и откатом</td><td class="abs">Нет</td></tr>
+<tr><td>FR-09.5<br>MUST</td><td>Не трогать «живые» данные (открытые файлы, активные профили); безопасное удаление</td><td class="part">Частично</td></tr>
+<tr><td>FR-09.6<br>COULD</td><td>Регулярная очистка по расписанию (планировщик)</td><td class="abs">Нет</td></tr>
+</table></details>
+<details><summary>FR-10 · Приватность и телеметрия</summary><p>Поддержана часть настроек рекламы, рекомендаций, поиска, Game DVR и Recall. Эффект применения групповой политики зависит от редакции ОС. Verify сверяет записанное значение.</p><table>
+<tr><td>FR-10.1<br>MUST</td><td>Набор твиков телеметрии: DiagTrack, dmwappushservice, политики DataCollection, AllowTelemetry, рекламный ID, Activity History, Feedback, Speech/Cortana, Search web, Copilot/Recall, ошибки и т.п.</td><td class="part">Частично</td></tr>
+<tr><td>FR-10.2<br>MUST</td><td>Блокировка рекламы/рекомендаций в Explorer, Start, Settings, Lock Screen, Edge, Bing/Web Search (OFGB-подобные ключи + StartPolicy)</td><td class="part">Частично</td></tr>
+<tr><td>FR-10.3<br>MUST</td><td>Условия применимости по версии Windows (Win10/Win11, build), не ломать поиск/Store при отключении Web Search</td><td class="part">Частично</td></tr>
+<tr><td>FR-10.4<br>SHOULD</td><td>Отдельные подпаки «Приватность», «AI/Recall», «Реклама» с уровнями агрессивности</td><td class="part">Частично</td></tr>
+<tr><td>FR-10.5<br>MUST</td><td>«Что остаётся работать» — предупреждения о влиянии на функции (Taskbar, Search, Widgets, Chat)</td><td class="part">Частично</td></tr>
+<tr><td>FR-10.6<br>MUST</td><td>Проверка телеметрии (детект) после применения</td><td class="ok">Есть в коде</td></tr>
+</table></details>
+<details><summary>FR-11 · Сеть</summary><p>Поддержаны RSS, автонастройка окна TCP и необязательные параметры TCP выбранного интерфейса в Rust. Нет управления DNS и аппаратными прерываниями.</p><table>
+<tr><td>FR-11.1<br>MUST</td><td>TCP/IP: оптимизации (TCP Auto-Tuning, RSS, RSC, timestamps, congestion provider, offloading) с условиями и откатом</td><td class="part">Частично</td></tr>
+<tr><td>FR-11.2<br>SHOULD</td><td>DNS: список адаптеров, включение/выключение DoH, смена DNS-серверов, очистка DNS-кэша, выбор провайдера</td><td class="abs">Нет</td></tr>
+<tr><td>FR-11.3<br>SHOULD</td><td>Сетевые адаптеры: Advanced-свойства (Interrupt Moderation, Flow Control, Jumbo, Wake-on-LAN, Energy-Efficient Ethernet, RSC…), энергосбережение, скорость/дуплекс (если доступно через WMI/CIM) с бэкапом</td><td class="abs">Нет</td></tr>
+<tr><td>FR-11.4<br>MUST</td><td>Сетевые твики игр: NetworkThrottlingIndex, SystemResponsiveness, Multimedia Class Scheduler, Nagle (TcpAckFrequency/TCPNoDelay) с предупреждениями</td><td class="part">Частично</td></tr>
+<tr><td>FR-11.5<br>SHOULD</td><td>MSI mode для устройств (базово: список устройств PCI, прерывание, affinity policy, откат)</td><td class="abs">Нет</td></tr>
+<tr><td>FR-11.6<br>COULD</td><td>Диагностика: ping/traceroute, тест скорости (опционально, через Speedtest CLI), «сброс сети» (winsock, TCP/IP) с откатом к дефолту</td><td class="abs">Нет</td></tr>
+<tr><td>FR-11.7<br>SHOULD</td><td>Игровые порты/правила QoS и буст фоновых приложений (NetworkThrottling/Game Mode)</td><td class="abs">Нет</td></tr>
+</table></details>
+<details><summary>FR-12 · Питание и производительность CPU</summary><p>Power API читает активную схему, переключает три стандартные схемы и меняет минимальное и максимальное состояние CPU для сети. Не все схемы доступны на Modern Standby.</p><table>
+<tr><td>FR-12.1<br>MUST</td><td>Управление схемами питания: список, активация, создание/удаление, экспорт .pow, сброс к умолчанию; пресет BoosterX PowerX (High/Ultimate)</td><td class="part">Частично</td></tr>
+<tr><td>FR-12.2<br>MUST</td><td>Тонкая настройка схемы: processor power settings (min/max state, boost mode, EPP, core parking, C-states, HD/PCIe link state) с откатом</td><td class="part">Частично</td></tr>
+<tr><td>FR-12.3<br>MUST</td><td>HAGS (Hardware-Accelerated GPU Scheduling), Game Mode, Win32 priority separation, MMCSS, Power Throttling, Timer resolution</td><td class="part">Частично</td></tr>
+<tr><td>FR-12.4<br>MUST</td><td>Восстановление схемы после перезагрузки/сбоя (сохранение GUID + активной схемы в журнал)</td><td class="part">Частично</td></tr>
+<tr><td>FR-12.5<br>SHOULD</td><td>«Ultimate Performance» схема: создание скрытой схемы через powercfg -duplicatescheme</td><td class="abs">Нет</td></tr>
+<tr><td>FR-12.6<br>SHOULD</td><td>Условные рекомендации для ноутбуков (охлаждение/батарея)</td><td class="part">Частично</td></tr>
+<tr><td>FR-12.7<br>MUST</td><td>Детект активной схемы и отклонений</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-13 · GPU: NVIDIA, AMD, Intel</summary><p>Персональный выбор GPU и FSO для Rust, глобальный HAGS с флагом перезагрузки. Нет NVAPI, MPO и управления драйверными профилями.</p><table>
+<tr><td>FR-13.1<br>SHOULD</td><td>NVIDIA: чтение/запись базовых параметров через NVAPI (драйвер, версия, GPU), профили NVIDIA (экспорт/импорт .nvx/.nip), применение профиля BestProfile.nvx (из BoosterX) с бэкапом</td><td class="abs">Нет</td></tr>
+<tr><td>FR-13.2<br>SHOULD</td><td>NVIDIA: параметры драйвера (TDR Delay, HAGS, Prefer Maximum Performance, VSync-off для игр, Low Latency) — где применимо через реестр или NVAPI</td><td class="part">Частично</td></tr>
+<tr><td>FR-13.3<br>COULD</td><td>AMD GPU (реестр/драйвер): отключение ULPS/HDCP/FreeSync по настройке, профили (базово)</td><td class="abs">Нет</td></tr>
+<tr><td>FR-13.4<br>MUST</td><td>GPU-твики: MPO (Multi-Plane Overlay) disable, HAGS, Hardware Scheduling, GPU preference per-app (Graphics Settings)</td><td class="part">Частично</td></tr>
+<tr><td>FR-13.5<br>SHOULD</td><td>Отображение GPU-информации (модель, VRAM, драйвер, частоты/температуры — через LHM)</td><td class="part">Частично</td></tr>
+<tr><td>FR-13.6<br>MUST</td><td>Безопасные откаты драйверных настроек (перезапуск драйвера/перезагрузка — предупреждать)</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-14 · Прерывания, устройства, аудио, MSI mode</summary><p>Инвентаризация устройств PnP через WMI. Нет автоматического управления IRQ и MSI.</p><table>
+<tr><td>FR-14.1<br>MUST</td><td>Список устройств PnP с классами, Ven/Dev, драйвером; включение/отключение (Disable/Enable) с откатом</td><td class="part">Частично</td></tr>
+<tr><td>FR-14.2<br>SHOULD</td><td>Просмотр IRQ/прерываний (affinity, policy) и MSI mode (registry MSISupported для устройств) с перезагрузкой</td><td class="abs">Нет</td></tr>
+<tr><td>FR-14.3<br>SHOULD</td><td>Аудио: отключение усилений/«улучшений» (Audio Enhancements), выбор формата, отключение неиспользуемых аудиоустройств, системные звуки</td><td class="abs">Нет</td></tr>
+<tr><td>FR-14.4<br>COULD</td><td>USB: selective suspend, power management, «отключать USB-устройства» — с предупреждениями</td><td class="abs">Нет</td></tr>
+<tr><td>FR-14.5<br>SHOULD</td><td>Устройства из BoosterX (Interrupts.json, Devices): HPET, динамические тики (bcdedit disabledynamictick) и др. — как твики с высоким риском</td><td class="abs">Нет</td></tr>
+<tr><td>FR-14.6<br>COULD</td><td>Определение «неизвестных/проблемных» устройств (коды ошибок)</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-15 · BIOS/UEFI</summary><p>Данные WMI, два информационных пункта AMI, предупреждение о BitLocker. Запись прошивки и доступ к NVRAM отсутствуют.</p><table>
+<tr><td>FR-15.1<br>MUST</td><td>Отображение базовой информации о железе/прошивке (SMBIOS, BIOS version, CPU, RAM, GPU) — через WMI</td><td class="part">Частично</td></tr>
+<tr><td>FR-15.2<br>SHOULD</td><td>Каталог «безопасных BIOS-твиков» (BiosSafeTweaks.json BoosterX) с описанием и применимостью (вендор/чипсет/версия BIOS)</td><td class="part">Частично</td></tr>
+<tr><td>FR-15.3<br>COULD</td><td>Экспорт/импорт NVRAM/настроек (через IFR-схемы, по типу BoosterX BIOS) — поэтапно: сначала чтение/парсинг IFR, затем запись</td><td class="abs">Нет</td></tr>
+<tr><td>FR-15.4<br>SHOULD</td><td>Инструкции/ссылки на вендорские утилиты, рекомендации по BIOS-настройкам (без автоматической записи на 1.0)</td><td class="part">Частично</td></tr>
+<tr><td>FR-15.5<br>SHOULD</td><td>Бэкап BIOS-профиля перед записью; предупреждение о риске</td><td class="abs">Нет</td></tr>
+</table></details>
+<details><summary>FR-16 · AMD PBO / Curve Optimizer</summary><p>Сведения CPU, семейство CPUID для AMD, предупреждение о конфликтующих программах и нестабильности. Доступ к SMU, запись и автоматический подбор CO отсутствуют.</p><table>
+<tr><td>FR-16.1<br>MUST</td><td>Определение CPU (семейство/модель/Zen), числа ядер/CCD, версии SMU, поддержки CO/PBO; вывод статуса</td><td class="part">Частично</td></tr>
+<tr><td>FR-16.2<br>SHOULD</td><td>Чтение/запись SMU-параметров: PPT/TDC/EDC, Max Boost, Curve Optimizer (all-core и per-core), PBO scalar, boost override — через безопасный слой (ZenStates-подобный/PawnIO), с readback-верификацией</td><td class="abs">Нет</td></tr>
+<tr><td>FR-16.3<br>SHOULD</td><td>Автоматический подбор Curve Optimizer по ядрам (алгоритм Undervolty-типа: baseline → шаги отрицательного смещения → стресс-тест по ядрам → фиксация стабильного значения → при ошибке откат шага)</td><td class="abs">Нет</td></tr>
+<tr><td>FR-16.4<br>SHOULD</td><td>Стресс-тесты: per-core (CoreCycler-логика: Prime95/yCruncher/BreadPit, конфиги), multi-core, лёгкий/долгий; остановка по ошибке/WHEA/температуре</td><td class="abs">Нет</td></tr>
+<tr><td>FR-16.5<br>SHOULD</td><td>Мониторинг во время тестов: частоты, напряжения, температуры, потребление (LHM/собственный сенсорный слой), логирование</td><td class="part">Частично</td></tr>
+<tr><td>FR-16.6<br>SHOULD</td><td>Транзакции: сохранение профиля PBO, журнал версий, авто-откат при нестабильности (WHEA/BSOD/перезагрузка), идентификация по LastBootUpTime</td><td class="abs">Нет</td></tr>
+<tr><td>FR-16.7<br>SHOULD</td><td>Восстановление после перезагрузки: проверка, что применённые значения живы; восстановление предыдущих при сбое</td><td class="abs">Нет</td></tr>
+<tr><td>FR-16.8<br>COULD</td><td>Профили PBO (именованные), экспорт/импорт, сравнение результатов тестов</td><td class="abs">Нет</td></tr>
+<tr><td>FR-16.9<br>MUST</td><td>Предупреждения о конфликтах (Ryzen Master, HWiNFO, Intel-подобные утилиты), о рисках (потеря стабильности, повреждение данных при слишком агрессивном CO)</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-16.10<br>MUST</td><td>Поддержка Intel/не-AMD: модуль неактивен с понятным сообщением</td><td class="ok">Есть в коде</td></tr>
+</table></details>
+<details><summary>FR-17 · Измерения и A/B-эксперименты</summary><p>Внешний PresentMon, разбор CSV, датчики отдельным процессом, выборка событий по запросу, A/B по медиане FPS и 10 000 выборок bootstrap. Не реализована синхронизация потоков в реальном времени.</p><table>
+<tr><td>FR-17.1<br>MUST</td><td>Снятие FPS/фрейм-тайм метрик через PresentMon (внешний процесс/ETW): avg FPS, 1% low, 0.1% low, p95/p99 frametime, статтеры</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-17.2<br>MUST</td><td>Снятие метрик железа через LibreHardwareMonitorLib: CPU/GPU температуры, частоты, загрузка, мощности, VRAM</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-17.3<br>SHOULD</td><td>Протокол A/B: baseline (N прогонов) → применение изменений → повтор → сравнение (медиана, IQR, Mann-Whitney/бутстрап), вердикт (Improved/Degraded/No effect/Inconclusive)</td><td class="part">Частично</td></tr>
+<tr><td>FR-17.4<br>SHOULD</td><td>Привязка к конкретной игре/процессу; запись времени запуска, длительности, сцены/маркера; для Rust — фиксация сервера, онлайна, тикрейта и дня вайпа</td><td class="part">Частично</td></tr>
+<tr><td>FR-17.5<br>MUST</td><td>Автоматический сбор системных событий: WHEA, Kernel-Power 41, Display TDR 4101, Application Error, BugCheck</td><td class="part">Частично</td></tr>
+<tr><td>FR-17.6<br>SHOULD</td><td>Экспорт отчётов (JSON/CSV/HTML) и графиков</td><td class="part">Частично</td></tr>
+<tr><td>FR-17.7<br>SHOULD</td><td>Учёт шума: рекомендации (длина прогона, число повторов, фиксированные настройки игры)</td><td class="part">Частично</td></tr>
+<tr><td>FR-17.8<br>COULD</td><td>«Сравнение профилей»: два профиля на одной сессии (чередование A/B/A/B)</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-18 · Game Session Guard</summary><p>Guard проверяет RustClient и Rust раз в 500 мс. Питание от сети обязательно. При выходе даётся 5 секунд на перезапуск. Нет WHEA-watchdog, проверки AppID процесса и системного автозапуска Guard.</p><table>
+<tr><td>FR-18.1<br>MUST</td><td>Реестр правил «игра → профиль/набор твиков» (по exe-имени, пути, процессу, Steam AppID) + общий игровой профиль по умолчанию; встроенные правила guard.rust (RustClient.exe) и guard.rust-legacy (Rust.exe)</td><td class="part">Частично</td></tr>
+<tr><td>FR-18.2<br>MUST</td><td>Автоматическое применение при старте игры (по событию запуска процесса) и откат после выхода (настраиваемо: откатывать/оставить/спросить)</td><td class="part">Частично</td></tr>
+<tr><td>FR-18.3<br>MUST</td><td>Watchdog: во время сессии отслеживает падение игры, BSOD-события, TDR, перегрев, скачки фрейм-тайма; при срабатывании — безопасный откат «агрессивных» твиков и запись инцидента</td><td class="abs">Нет</td></tr>
+<tr><td>FR-18.4<br>MUST</td><td>«Аварийный протокол»: если после применения профиля система не загрузилась/упала — при следующем старте Guard откатывает сессию до предыдущего стабильного состояния (флаг pending в журнале)</td><td class="part">Частично</td></tr>
+<tr><td>FR-18.5<br>SHOULD</td><td>Индикация статуса Guard (armed/active/reverted) в трее и уведомление пользователя</td><td class="part">Частично</td></tr>
+<tr><td>FR-18.6<br>SHOULD</td><td>Возможность ручного «Arm»/«Disarm» и выбора профиля на лету</td><td class="part">Частично</td></tr>
+<tr><td>FR-18.7<br>SHOULD</td><td>Опциональные «игровые» действия: отключение уведомлений/фокуса, приостановка обновлений/задач, Game Mode, приостановка фоновых приложений (по настройке)</td><td class="part">Частично</td></tr>
+<tr><td>FR-18.8<br>SHOULD</td><td>Список известных игр/процессов из NameExeList.json (11 813 строк BoosterX) как база правил</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-18.9<br>SHOULD</td><td>Отчёт по сессии: что применено, что откатано, метрики, инциденты</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-19 · Мониторинг оборудования (Hardware Monitor)</summary><p>WMI и GlobalMemoryStatusEx, снимок LibreHardwareMonitor 0.9.6 по запросу. Стандартная учётная запись может видеть не все датчики. Оверлея и непрерывной записи нет.</p><table>
+<tr><td>FR-19.1<br>MUST</td><td>Дашборд: CPU (загрузка, частота, температура, питание), GPU (загрузка, частота, VRAM, температура, питание), RAM (использование, тайминги/частота — если доступно), диски (SMART/температура — если доступно), сеть</td><td class="part">Частично</td></tr>
+<tr><td>FR-19.2<br>MUST</td><td>Реализация через LibreHardwareMonitorLib (MPL-2.0 — сохранить уведомления) с изоляцией рисков kernel-драйвера (WinRing0/PawnIO) и предупреждением античитов</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-19.3<br>COULD</td><td>Мини-оверлей/виджет поверх игр (опционально, настраиваемо)</td><td class="abs">Нет</td></tr>
+<tr><td>FR-19.4<br>SHOULD</td><td>Логирование в CSV/JSON для A/B и PBO-тестов</td><td class="abs">Нет</td></tr>
+<tr><td>FR-19.5<br>SHOULD</td><td>Работа без прав администратора (если возможно) и корректная деградация</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-20 · Бенчмарк и отчёты</summary><p>Экспорт сведений о системе и истории в JSON, отчёты A/B в HTML и JSON. Автоматического теста производительности и сравнения полного состояния системы нет.</p><table>
+<tr><td>FR-20.1<br>COULD</td><td>Встроенные мини-бенчмарки (CPU нагрузка, задержка планировщика, скорость запуска) + интеграция внешних (Cinebench/3DMark — как ссылки/парсинг результатов)</td><td class="abs">Нет</td></tr>
+<tr><td>FR-20.2<br>SHOULD</td><td>Снятие «слепка системы» до/после: версия ОС, драйверы, список применённых твиков, метрики</td><td class="part">Частично</td></tr>
+<tr><td>FR-20.3<br>SHOULD</td><td>Отчёты: «Что сделано» (сессия), «Состояние системы» (скан), «Сравнение A/B», «PBO-тест», «Протокол настройки» — HTML/PDF/JSON</td><td class="part">Частично</td></tr>
+<tr><td>FR-20.4<br>COULD</td><td>История бенчмарков и графики изменений</td><td class="abs">Нет</td></tr>
+</table></details>
+<details><summary>FR-21 · Пользовательские твики</summary><p>Редактор и проверка пользовательских шагов HKCU по списку известных целей и допустимых значений. Хранилище LocalAppData. Скриптов и пользовательских привилегированных шагов нет.</p><table>
+<tr><td>FR-21.1<br>MUST</td><td>Создание твика в UI (мастер): название, описание, категория, риск, шаги (REG/SERVICE/TASK/CMD/PS/FILE…), состояния</td><td class="part">Частично</td></tr>
+<tr><td>FR-21.2<br>SHOULD</td><td>Редактор JSON с валидацией в реальном времени и подсказками</td><td class="abs">Нет</td></tr>
+<tr><td>FR-21.3<br>MUST</td><td>Импорт одиночного твика/пака из файла, проверка на дубли/конфликты</td><td class="part">Частично</td></tr>
+<tr><td>FR-21.4<br>SHOULD</td><td>Тест-прогон пользовательского твика (dry-run + detect)</td><td class="part">Частично</td></tr>
+<tr><td>FR-21.5<br>MUST</td><td>«Мои твики» хранятся в %APPDATA%\OptiVerf\packs\user\ и не перезаписываются обновлениями</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-22 · Импорт/экспорт/шаринг</summary><p>Обмен локальными JSON-профилями с проверкой состояний и версий. Копия раскрывает наследование. Экспорт истории не является импортируемой резервной копией.</p><table>
+<tr><td>FR-22.1<br>MUST</td><td>Экспорт профиля .ovprofile (JSON) + экспорт «слепка» применённых твиков</td><td class="part">Частично</td></tr>
+<tr><td>FR-22.2<br>MUST</td><td>Импорт профиля с проверкой совместимости (версии паков, применимость) и отчётом о несовпадениях</td><td class="part">Частично</td></tr>
+<tr><td>FR-22.3<br>SHOULD</td><td>Экспорт/импорт бэкапа (журнал + снимки) для диагностики</td><td class="part">Частично</td></tr>
+<tr><td>FR-22.4<br>COULD</td><td>Шаринг по ссылке/коду (gzip+base64)</td><td class="abs">Нет</td></tr>
+</table></details>
+<details><summary>FR-23 · История и журнал</summary><p>История с поиском, временем и разницей значений. Отдельные ротируемые журналы Guard и движка. Нет настраиваемых уровней и диагностического ZIP.</p><table>
+<tr><td>FR-23.1<br>MUST</td><td>Просмотр истории транзакций: дата/время, профиль/твик, статус, длительность, шаги, diff до/после</td><td class="part">Частично</td></tr>
+<tr><td>FR-23.2<br>MUST</td><td>Фильтры/поиск по истории; переход к твику/профилю</td><td class="part">Частично</td></tr>
+<tr><td>FR-23.3<br>SHOULD</td><td>Диагностический экспорт лога (zip) с версиями, метаданными ОС, списком шагов (без секретов)</td><td class="abs">Нет</td></tr>
+<tr><td>FR-23.4<br>MUST</td><td>Отдельные файлы логов по модулям, ротация, уровни (Info/Debug/Trace)</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-24 · Планировщик и обслуживание</summary><p>Фоновые задания по расписанию и проверки обновлений отсутствуют.</p><table>
+<tr><td>FR-24.1<br>COULD</td><td>Плановые задачи OptiVerf: очистка, скан, обновление контента, бэкап журнала</td><td class="abs">Нет</td></tr>
+<tr><td>FR-24.2<br>COULD</td><td>Напоминания об устаревших бэкапах/точках восстановления</td><td class="abs">Нет</td></tr>
+<tr><td>FR-24.3<br>SHOULD</td><td>Авто-проверка актуальности паков при старте</td><td class="abs">Нет</td></tr>
+</table></details>
+<details><summary>FR-25 · CLI и автоматизация</summary><p>Cli/Program.cs поддерживает основные команды и JSON. Часть модулей доступна только для чтения. Примеры и коды возврата приведены в README_RU.md.</p><table>
+<tr><td>FR-25.1<br>MUST</td><td>Команды: list, show, detect, plan, apply, rollback, profile, pack, measure, guard, pbo, report, doctor, safe-reset</td><td class="part">Частично</td></tr>
+<tr><td>FR-25.2<br>MUST</td><td>Машиночитаемый вывод --json, коды возврата, --yes для non-interactive, --dry-run</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-25.3<br>MUST</td><td>Применение по ID/профилю/паку; фильтры по применимости</td><td class="part">Частично</td></tr>
+<tr><td>FR-25.4<br>SHOULD</td><td>Работа без GUI (headless), в т.ч. из WinPE-подобных сценариев (best effort)</td><td class="part">Частично</td></tr>
+<tr><td>FR-25.5<br>MUST</td><td>Документация CLI + примеры</td><td class="ok">Есть в коде</td></tr>
+</table></details>
+<details><summary>FR-26 · Обновления и доставка контента</summary><p>Сборка работает локально. Онлайн-обновлений и отправки статистики нет.</p><table>
+<tr><td>FR-26.1<br>SHOULD</td><td>Обновление приложения (самообновление/через установщик) с проверкой подписи</td><td class="abs">Нет</td></tr>
+<tr><td>FR-26.2<br>SHOULD</td><td>Канал обновления паков (URL манифеста) с подписью/хешем; офлайн-режим</td><td class="abs">Нет</td></tr>
+<tr><td>FR-26.3<br>COULD</td><td>Откат пака/приложения к предыдущей версии</td><td class="abs">Нет</td></tr>
+<tr><td>FR-26.4<br>SHOULD</td><td>Телеметрия использования — только opt-in, локальное хранение по умолчанию</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-27 · Локализация</summary><p>Русская и английская оболочки, шесть тем. В части ошибок и в данных оригинальных источников сохраняется исходный язык. Ресурсы строк пока не выделены полностью.</p><table>
+<tr><td>FR-27.1<br>MUST</td><td>Все строки UI вынесены в ресурсы (resx/json), RU/EN обязательно</td><td class="part">Частично</td></tr>
+<tr><td>FR-27.2<br>SHOULD</td><td>Контент паков поддерживает локализованные name/description (ключи локализации или встроенные переводы), fallback на EN</td><td class="part">Частично</td></tr>
+<tr><td>FR-27.3<br>MUST</td><td>Корректная работа с кодировками Windows (UTF-8, UTF-16 .reg), кириллица в путях/именах пользователей</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-28 · Аварийное восстановление</summary><p>При старте Studio проверяет незавершённые операции. CLI --safe-reset не загружает пользовательские паки и настройки. Повреждение журнала останавливает запись. Ключей для автономного восстановления из WinRE нет.</p><table>
+<tr><td>FR-28.1<br>MUST</td><td>Если приложение не может стартовать (повреждён конфиг/пак) — режим восстановления с откатом последнего пака/конфига</td><td class="part">Частично</td></tr>
+<tr><td>FR-28.2<br>SHOULD</td><td>Если система не загрузилась после рискованного твика — «безопасный старт» Guard/восстановитель при следующем входе (журнал на диске, служба/задача)</td><td class="abs">Нет</td></tr>
+<tr><td>FR-28.3<br>MUST</td><td>Восстановление реестра из бэкапа (REG-файл/снимок) вручную через CLI</td><td class="part">Частично</td></tr>
+<tr><td>FR-28.4<br>SHOULD</td><td>Проверка целостности журнала (CRC/хеш) и восстановление из реплики</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-29 · Настройки приложения</summary><p>Сохраняются тема, язык, режим навигации, трей, анимация и параметры Rust. Нет мастера прокси, настройки автозапуска и уровней автоматизации.</p><table>
+<tr><td>FR-29.1<br>MUST</td><td>Тема (System/Light/Dark), язык, масштаб, поведение при закрытии, автозапуск</td><td class="part">Частично</td></tr>
+<tr><td>FR-29.2<br>MUST</td><td>Уровень автоматизации (подтверждать каждое действие / только рискованные / никогда)</td><td class="abs">Нет</td></tr>
+<tr><td>FR-29.3<br>SHOULD</td><td>Каталог хранения данных, лимит бэкапов, авто-точки восстановления</td><td class="part">Частично</td></tr>
+<tr><td>FR-29.4<br>COULD</td><td>Прокси/офлайн-режим, канал обновлений контента</td><td class="abs">Нет</td></tr>
+<tr><td>FR-29.5<br>SHOULD</td><td>Диагностика: сбор логов, doctor (проверка прав, служб, драйверов, антивируса, античитов)</td><td class="part">Частично</td></tr>
+</table></details>
+<details><summary>FR-30 · Интеграции с внешними инструментами</summary><p>PresentMon запускается по заданному пути. LibreHardwareMonitor загружает отдельный SensorsHost. Драйверы и сторонние инструменты разгона не устанавливаются.</p><table>
+<tr><td>FR-30.1<br>MUST</td><td>PresentMon: обнаружение/запуск/парсинг CSV (внешний процесс), graceful degradation</td><td class="part">Частично</td></tr>
+<tr><td>FR-30.2<br>MUST</td><td>LibreHardwareMonitorLib: ссылка как NuGet/библиотека, изоляция обновлений</td><td class="ok">Есть в коде</td></tr>
+<tr><td>FR-30.3<br>SHOULD</td><td>CoreCycler: запуск как внешнего скрипта с конфигом (без копирования GPL-кода) + собственный раннер тестов</td><td class="abs">Нет</td></tr>
+<tr><td>FR-30.4<br>SHOULD</td><td>PawnIO/SMU-драйвер (AMD): установка/проверка/удаление, совместимость с античитами</td><td class="abs">Нет</td></tr>
+<tr><td>FR-30.5<br>COULD</td><td>nvidia-smi/NVAPI: опциональное чтение GPU</td><td class="abs">Нет</td></tr>
+<tr><td>FR-30.6<br>COULD</td><td>winget/Store: восстановление приложений</td><td class="abs">Нет</td></tr>
+</table></details>
+</section><h2 id="accept">Сценарии приёмки</h2>
+<details><summary>Система · 18</summary><table>
+<tr><td>AC-01</td><td>Чистая Win11 24H2: применить пресет «Безопасный» | Все шаги успешны; повторный запуск — 0 изменений; откат возвращает снимок; отчёт сформирован</td><td>Песочница. Нужна Windows 11 24H2.</td></tr>
+<tr><td>AC-02</td><td>Откат после сбоя: kill процесса в середине транзакции, перезапуск | Журнал восстановлен, система в исходном состоянии, пользователь уведомлён</td><td>Проверено восстановление сохранённого намерения. Аварийное завершение на Windows не проверялось.</td></tr>
+<tr><td>AC-03</td><td>Применить твик с конфликтом (два источника задают разные значения для одного value) | До применения показан конфликт; итог детерминирован по политике; в журнале — какой источник победил</td><td>Проверено обнаружение конфликта. Политика блокирует применение.</td></tr>
+<tr><td>AC-04</td><td>Win10 1809: твики с NoSupport W11 не применяются, помечены «неприменимо» | 0 ошибок, корректные причины</td><td>Проверены отдельные флаги NoSupport.</td></tr>
+<tr><td>AC-05</td><td>Debloat: удалить 10 Appx, перезапустить, восстановить | Удалены; манифест сохранён; восстановление возвращает пакеты</td><td>Нет стенда Windows и комплектов установщиков.</td></tr>
+<tr><td>AC-06</td><td>Игра: Guard применяет профиль, игра падает (kill) | В течение ≤ 5 с после выхода/падения — откат временных твиков, инцидент в отчёте</td><td>Таймер проверен в песочнице.</td></tr>
+<tr><td>AC-07</td><td>Игра + BSOD-инцидент (симуляция WHEA/41) | При следующем старте Guard откатывает игровую сессию, помечает pending завершённым</td><td>Проверен оставшийся журнал. Нет обработки BSOD по событиям.</td></tr>
+<tr><td>AC-08</td><td>A/B: 3× baseline, применить твик, 3× after | Отчёт: медианы, 1% low, p95, вердикт; сырые CSV сохранены</td><td>Проверены синтетические CSV.</td></tr>
+<tr><td>AC-09</td><td>PBO: автоподбор CO на Zen4 | Для каждого ядра найдено значение, тесты пройдены, профиль сохранён; при инъекции ошибки — откат шага</td><td>Нет записи CO.</td></tr>
+<tr><td>AC-10</td><td>PBO: перезагрузка после применения | При старте readback совпал, статус Applied; при несовпадении — откат/предупреждение</td><td>Нет SMU readback.</td></tr>
+<tr><td>AC-11</td><td>Импорт 187 твиков OpenBoosterX | Валидация 100%, отображение в каталоге, detect даёт осмысленные состояния</td><td>Все 187 записей импортированы. Для части недоступен Detect.</td></tr>
+<tr><td>AC-12</td><td>CLI: optiverf apply --profile gaming --json --yes на стенде | Exit code 0, JSON-отчёт, журнал, идемпотентность</td><td>Проверено через CLI на Linux в песочнице.</td></tr>
+<tr><td>AC-13</td><td>Без прав администратора | Приложение открывается, показывает данные, при попытке применения просит повышение/запускает broker</td><td>Реализация UAC требует Windows.</td></tr>
+<tr><td>AC-14</td><td>Пользовательский твик с ошибкой в JSON | Понятная ошибка валидации с указанием пути и поля; твик не попадает в каталог</td><td>Есть проверка полей, путей и типов шагов.</td></tr>
+<tr><td>AC-15</td><td>1000 твиков в каталоге: поиск «telemetry» | ≤ 100 мс, корректная фильтрация, прокрутка без фризов</td><td>Поиск проверен на удвоенном индексе. Отзывчивость UI на стенде не измерена.</td></tr>
+<tr><td>AC-16</td><td>Очистка: скан и удаление Temp/кешей | Объём до/после, ничего лишнего не удалено, отчёт</td><td>Нужны испытания на временных файлах Windows.</td></tr>
+<tr><td>AC-17</td><td>Службы: отключение зависимой службы | Предупреждение о зависимостях; откат возвращает типы запуска и состояния</td><td>Есть ограниченная проверка. Нужны тесты SCM.</td></tr>
+<tr><td>AC-18</td><td>Rust: применить builtin.rust поверх универсальной оптимизации, запустить Rust через Steam с EAC, выйти | HKCU-твики применены; Guard поднял «Высокую производительность» и Game Mode, после выхода откатил; службы EAC/Steam/сеть/крипто не изменены; универсальные паки не затронуты</td><td>Требуются Steam, Rust и EAC.</td></tr>
+</table></details>
+<details><summary>Rust · 12</summary><table>
+<tr><td>RUST-AC-01</td><td>builtin.rust и builtin.rust-competitive валидны по схеме .ovprofile, отображаются в разделе «Профили → Игры» с бейджем EAC-safe и описанием уровней</td><td>Имена и наследование проверены.</td></tr>
+<tr><td>RUST-AC-02</td><td>Применение builtin.rust не требует перезагрузки, не меняет службы/задачи/BCD и не трогает файлы Rust; откат возвращает HKCU-значения к снимку WAL</td><td>Проверено на имитации HKCU.</td></tr>
+<tr><td>RUST-AC-03</td><td>rust.gpu-preference корректно определяет путь к RustClient.exe/Rust.exe (или просит выбрать путь) и пишет GpuPreference=2; только для этого exe; на системе с одним GPU применение не ломает ничего</td><td>Поиск Steam реализован. Не проверен на игре.</td></tr>
+<tr><td>RUST-AC-04</td><td>guard.rust срабатывает на RustClient.exe (и guard.rust-legacy на Rust.exe), поднимает «Высокую производительность» + Game Mode, пишет Guard-транзакцию после каждого шага и откатывает всё после выхода (cooldown 5 с)</td><td>Временные шаги проверены в песочнице.</td></tr>
+<tr><td>RUST-AC-05</td><td>Guard не применяет правило от батареи; при onlyOnAc=true и работе от сети применяет; при повторном запуске игры в пределах cooldown не откатывает</td><td>Тесты питания и повторного запуска пройдены в песочнице.</td></tr>
+<tr><td>RUST-AC-06</td><td>После аварийного завершения Guard/ПК во время игры транзакция восстанавливается при следующем старте (откат, если Rust не запущен)</td><td>Проверено восстановление журнала без активной сессии.</td></tr>
+<tr><td>RUST-AC-07</td><td>Rust запускается с Easy Anti-Cheat, вход в матч/нахождение на сервере успешны; в журнале Guard нет открытия памяти/инъекций; защищённые службы и процессы не изменены</td><td>Нужен реальный запуск и вход на сервер.</td></tr>
+<tr><td>RUST-AC-08</td><td>builtin.rust-competitive применяется только вручную, показывает предупреждения (перезагрузка для HAGS, FSO/alt-tab, Nagle/UDP), создаёт точку восстановления при включённой опции и корректно откатывается</td><td>Частично. Нужны UAC, System Restore и проверка после перезагрузки.</td></tr>
+<tr><td>RUST-AC-09</td><td>rust.nagle-off при отсутствии ifGuid пропускается с предупреждением и не валит остальные шаги; при наличии GUID меняет оба значения и откатывает их</td><td>Оба варианта GUID проверены в песочнице.</td></tr>
+<tr><td>RUST-AC-10</td><td>В протоколе замеров для Rust доступны baseline/safe/extended, фиксируются сервер/сцена/онлайн, ABBA-сессии и метрики FPS/1% low/p99; отчёт не делает выводов при разнице в пределах шума</td><td>Сравнение парами и поле сцены. Нет полного оркестратора ABBA.</td></tr>
+<tr><td>RUST-AC-11</td><td>Универсальные паки, пресеты и твики не изменены; регрессионные тесты ядра и существующих паков зелёные</td><td>Универсальные профили проверены на имитации.</td></tr>
+<tr><td>RUST-AC-12</td><td>Лицензионные и атрибуционные файлы мини-пака (pack.json, NOTICE.md) корректны; в docs/12 нет ложных заимствований Rust-твиков у OpenBoosterX</td><td>Оригинальные pack.json и NOTICE.md сохранены.</td></tr>
+</table></details>
+<h2 id="qa">Проверки и выпуск</h2><p>Сборка Release для win-x64 подготовлена в Linux. Пройдены 86 автоматических проверок ядра, включая 257 циклов применения и восстановления. Проверены 24 экрана Avalonia и шесть тем, сценарий применения и отката через интерфейс, а также команды CLI с отдельным хранилищем. Показатели FPS на синтетических CSV подтверждают только формулы расчёта.</p>
+<p>Для приёмки остаются реальные тесты Windows 10 и 11, UAC, Appx, WMI, питания, SCM, отката после перезапуска, датчиков, ETW и EAC. Не подтверждены требуемые 80% покрытия кода, время холодного старта, лимит памяти, доля стабильных сессий, доступность Narrator, совместимость устройств и работа в безопасном режиме. Портативный архив не заменяет подписанный установщик.</p>
+<script>
+const el=id=>document.getElementById(id);
+function filter(){let n=0;const q=el('q').value.toLowerCase(),p=el('p').value,s=el('s').value;
+for(const d of document.querySelectorAll('#matrix details')){let any=false;
+for(const r of d.querySelectorAll('tr')){r.hidden=!(r.innerText.toLowerCase().includes(q)||r.textContent.toLowerCase().includes(q))||!r.cells[0].textContent.includes(p)||(s&&r.cells[2].textContent!==s);if(!r.hidden){n++;any=true}}
+d.hidden=!any;d.open=!!(p||s||q)&&any}
+el('total').textContent=n}
+for(const id of ['q','p','s'])el(id).oninput=filter;
+</script></html>

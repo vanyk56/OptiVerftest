@@ -1,0 +1,19 @@
+{
+  "schema": "optiverf.guard.rule/1",
+  "id": "guard.rust",
+  "profileId": "builtin.rust",
+  "enabled": true,
+  "priority": 110,
+  "match": {
+    "processName": "RustClient.exe",
+    "pathGlob": null,
+    "steamAppId": "252490"
+  },
+  "actions": [
+    { "type": "power.setPlan", "plan": "HighPerformance" },
+    { "type": "tweak.apply", "tweakId": "rust.game-mode-on", "state": "ON", "ifCompatible": true }
+  ],
+  "fadeOut": { "onExit": true, "cooldownMs": 5000, "mode": "rollbackAll" },
+  "options": { "onlyWhenForeground": false, "onlyOnAc": true, "skipIfAnticheatTweakRisky": true },
+  "exclusions": { "processes": [], "battery": true }
+}
