@@ -6,10 +6,42 @@ jobs:
   verify:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
       - run: ./Build.ps1
         shell: pwsh
       - run: python Tools/smoke.py artifacts/win-x64/OptiVerf.exe
+  portable:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify published zip and start Studio in sandbox
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $url = 'https://raw.githubusercontent.com/vanyk56/OptiVerftest/662b1f0f974b42af130d574e6e92e59cfc56bb08/OptiVerf-0.1.0-win-x64.zip'
+          Invoke-WebRequest -Uri $url -OutFile portable.zip
+          if ((Get-FileHash portable.zip).Hash -ne 'b1c77772022e1bcee11273fb487f3a25cbd325d7df5bb42a232b1be7e4e9b572') {
+            throw 'Unexpected portable archive checksum'
+          }
+          Expand-Archive portable.zip -DestinationPath unpacked
+          $env:OPTIVERF_SANDBOX_ID = [guid]::NewGuid().ToString('N')
+          $app = Start-Process -FilePath '.\unpacked\OptiVerf-0.1.0\OptiVerf.Studio.exe' -ArgumentList '--sandbox' -PassThru
+          try {
+            for ($n = 0; $n -lt 60; $n++) {
+              Start-Sleep -Seconds 1
+              $app.Refresh()
+              if ($app.HasExited) { throw "Studio crashed during startup with code $($app.ExitCode)" }
+              if ($app.MainWindowHandle -ne 0 -and $app.Responding -and $n -ge 7) { break }
+            }
+            if ($app.MainWindowHandle -eq 0 -or !$app.Responding) { throw 'Studio window did not respond' }
+            Write-Host "Responsive Studio window: $($app.MainWindowTitle)"
+          } finally {
+            if (!$app.HasExited) {
+              [void]$app.CloseMainWindow()
+              if (!$app.WaitForExit(10000)) { $app.Kill() }
+            }
+          }
+      - run: python Tools/smoke.py unpacked/OptiVerf-0.1.0/OptiVerf.exe

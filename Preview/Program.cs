@@ -32,22 +32,35 @@ if (args.Length == 1)
         }
         Snap(i.ToString());
     }
-void Click(string name)
+void WaitUntil(Func<bool> ready, string goal)
 {
-    Dispatcher.UIThread.RunJobs();
-    shell.UpdateLayout();
-    var b = shell.GetVisualDescendants().OfType<Button>().First(btn => Avalonia.Automation.AutomationProperties.GetName(btn) == name);
-    b.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
-    for (int i = 0; i < 30; i++)
+    var timer = System.Diagnostics.Stopwatch.StartNew();
+    do
     {
         Dispatcher.UIThread.RunJobs();
-        Thread.Sleep(10);
-    }
+        shell.UpdateLayout();
+        if (ready()) return;
+        Thread.Sleep(20);
+    } while (timer.Elapsed < TimeSpan.FromSeconds(45));
+    var labels = shell.GetVisualDescendants().OfType<TextBlock>()
+        .Select(block => block.Text).Where(label => !string.IsNullOrEmpty(label)).TakeLast(12);
+    throw new TimeoutException($"Waiting for {goal}: {string.Join(" / ", labels)}");
+}
+
+Button? FindButton(string name) => shell.GetVisualDescendants().OfType<Button>()
+    .FirstOrDefault(btn => btn.IsEffectivelyEnabled && Avalonia.Automation.AutomationProperties.GetName(btn) == name);
+
+void Click(string name)
+{
+    WaitUntil(() => FindButton(name) != null, name);
+    FindButton(name)!.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
 }
 shell.Go(0);
 Click("Быстрая оптимизация");
+WaitUntil(() => FindButton("Применить в песочнице") != null, "plan");
 Snap("22");
 Click("Применить в песочнице");
+WaitUntil(() => FindButton("Откат") != null, "history");
 Snap("history");
 if (host.History()[0].Status != "Applied") throw new Exception("Apply failed");
 shell.Go(0);
@@ -55,6 +68,7 @@ Snap("overview");
 shell.Go(4);
 Click("Откат");
 Click("Подтвердить");
+WaitUntil(() => host.History().FirstOrDefault()?.Status == "Restored" && FindButton("Откатить всё") != null, "restore");
 if (host.History()[0].Status != "Restored") throw new Exception("Restore failed");
 for (int i = 0; i < 6; i++)
 {
