@@ -72,7 +72,30 @@ void Click(string name)
     WaitUntil(() => FindButton(name) != null, name);
     FindButton(name)!.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
 }
+void CheckCount(int expected)
+{
+    shell.UpdateLayout();
+    if (Switches().Length != expected)
+        throw new Exception($"Expected {expected} switches, found {Switches().Length}");
+}
 shell.Go(0);
+Click("Windows");
+CheckCount(8);
+Click("Проводник");
+CheckCount(3);
+Click("Оформление");
+CheckCount(2);
+Click("Быстродействие");
+CheckCount(3);
+Click("Все параметры");
+CheckCount(8);
+Click("Rust");
+Click("Память");
+Click("История");
+Click("Настройки");
+CheckCount(3);
+Click("Обзор");
+CheckCount(3);
 Click("Быстрая оптимизация");
 WaitUntil(() => FindButton("Отменить оптимизацию") != null, "one-click optimization");
 var first = host.History().Single();
@@ -82,7 +105,7 @@ shell.Go(4);
 Snap("history");
 Click("Откат");
 Click("Подтвердить");
-WaitUntil(() => host.History().FirstOrDefault()?.Status == "Restored" && FindButton("Откатить всё") != null, "restore");
+WaitUntil(() => host.History().FirstOrDefault()?.Status == "Restored" && shell.GetVisualDescendants().OfType<Button>().Any(b => Avalonia.Automation.AutomationProperties.GetName(b) == "Откатить всё"), "restore");
 host.Catalog.Settings.Disabled.Add("privacy");
 shell.Go(0);
 Click("Быстрая оптимизация");
@@ -120,7 +143,25 @@ Set(1, true);
 if (host.Host.Read(menu) != "S:150") throw new Exception("Menu delay was not applied");
 Set(1, false);
 if (host.Host.Read(menu) != "S:317") throw new Exception("Custom value lost");
+shell.Width = 980;
+shell.Height = 680;
+Click("Обзор");
+CheckCount(3);
+if (Switches()[2].IsChecked != true) throw new Exception("Stale shortcut");
+Snap("compact");
 host.Catalog.Settings.Advanced = true;
+shell.Go(2);
+Snap("compact-advanced");
+var close = FindButton("Закрыть") ?? throw new Exception("Missing close button");
+var closeAt = close.TranslatePoint(new Point(close.Bounds.Width, 0), shell);
+if (closeAt == null || closeAt.Value.X > shell.Bounds.Width) throw new Exception($"Clipped title bar {closeAt}");
+Click("Инструменты");
+shell.UpdateLayout();
+Snap("menu");
+Click("Автозагрузка");
+WaitUntil(() => shell.GetVisualDescendants().OfType<TextBlock>().Any(t => t.Text == "Автозагрузка"), "tools menu");
+shell.Width = 1220;
+shell.Height = 804;
 shell.Go(2);
 Click("Все настройки");
 Snap("catalog");
@@ -139,4 +180,4 @@ for (int i = 0; i < 6; i++)
     Snap("theme" + i);
 }
 shell.Close();
-Console.WriteLine("PASS intro, 24 pages, one-click apply, disabled packs, switches, restore, plans and themes");
+Console.WriteLine("PASS navigation, filters, compact window, intro, 24 pages, one-click apply, disabled packs, switches, restore, plans and themes");

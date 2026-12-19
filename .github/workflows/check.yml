@@ -21,14 +21,14 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $url = 'https://raw.githubusercontent.com/vanyk56/OptiVerftest/0edf006018cb0b6ce1c28b6b4750ae71acdf84e3/OptiVerf-0.2.0-win-x64.zip'
+          $url = 'https://raw.githubusercontent.com/vanyk56/OptiVerftest/1bc08ef332ce202fb37e04bfb6137bf4bc4b32f2/OptiVerf-0.3.0-win-x64.zip'
           Invoke-WebRequest -Uri $url -OutFile portable.zip
-          if ((Get-FileHash portable.zip).Hash -ne '229a531aa27dafb5718d5d6491948bc3e6cfa52573fe9cf2a9d598ab9c8e5f07') {
+          if ((Get-FileHash portable.zip).Hash -ne 'ebe1f160ae341c0606ce97b40a073197fe8175632deb86a4d98e4d902a424687') {
             throw 'Unexpected portable archive checksum'
           }
           Expand-Archive portable.zip -DestinationPath unpacked
           $env:OPTIVERF_SANDBOX_ID = [guid]::NewGuid().ToString('N')
-          $app = Start-Process -FilePath '.\unpacked\OptiVerf-0.2.0\OptiVerf.Studio.exe' -ArgumentList '--sandbox' -PassThru
+          $app = Start-Process -FilePath '.\unpacked\OptiVerf-0.3.0\OptiVerf.Studio.exe' -ArgumentList '--sandbox' -PassThru
           try {
             for ($n = 0; $n -lt 60; $n++) {
               Start-Sleep -Seconds 1
@@ -44,4 +44,4 @@ jobs:
               if (!$app.WaitForExit(10000)) { $app.Kill() }
             }
           }
-      - run: python Tools/smoke.py unpacked/OptiVerf-0.2.0/OptiVerf.exe
+      - run: python Tools/smoke.py unpacked/OptiVerf-0.3.0/OptiVerf.exe

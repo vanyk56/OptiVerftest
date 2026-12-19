@@ -14,20 +14,20 @@ public partial class Shell
     static readonly string[] QuickIds = ["gaming.mode", "privacy.ads", "privacy.tips338389", "privacy.tips338388", "privacy.tips338393"];
     const string QuickName = "studio.quick";
     bool writing;
-    record Choice(string Id, int Icon, string Title, string Help);
+    record Choice(string Id, string Title, string Help);
     Choice[] Manual => [
-        new("gaming.dvr",13,L("Без записи клипов","Disable game clips"),L("Game Bar перестанет записывать видео игр. Сохранённые ролики останутся.","Stop Game Bar from recording gameplay. Existing clips stay on disk.")),
-        new("performance.menu",21,L("Быстрые меню","Faster menus"),L("Подменю будут открываться через 150 мс после наведения курсора.","Open submenus 150 ms after you point to them.")),
-        new("core.extensions",30,L("Расширения файлов","File extensions"),L("В Проводнике будет видно, где документ .pdf, а где программа .exe.","See endings like .pdf and .exe in File Explorer.")),
-        new("privacy.recent",16,L("Скрыть недавние файлы","Hide recent files"),L("Документы исчезнут из списка недавних в меню «Пуск». Сами файлы сохранятся.","Keep documents out of the Start menu’s recent list without deleting files.")),
-        new("performance.anim",14,L("Мгновенное сворачивание","Instant minimize"),L("Окна будут сворачиваться и разворачиваться без анимации.","Skip the animation when minimizing and restoring windows.")),
-        new("appearance.transparency",31,L("Непрозрачные панели","Solid panels"),L("Фон меню «Пуск» и панели задач станет однотонным.","Give the taskbar and Start menu a solid background.")),
-        new("appearance.dark",17,L("Тёмные приложения","Dark apps"),L("Приложения с поддержкой темы Windows перейдут на тёмный фон.","Use dark backgrounds in apps that follow the Windows theme.")),
-        new("core.hidden",29,L("Скрытые файлы","Hidden files"),L("Проводник покажет скрытые файлы и папки. Защищённые системные файлы останутся скрыты.","Show hidden files and folders in Explorer. Protected system files stay hidden."))
+        new("gaming.dvr",L("Без записи клипов","Disable game clips"),L("Game Bar перестанет записывать новые клипы.","Stop Game Bar from recording gameplay. Existing clips stay on disk.")),
+        new("performance.menu",L("Быстрые меню","Faster menus"),L("Подменю откроется через 150 мс после наведения.","Open submenus 150 ms after you point to them.")),
+        new("core.extensions",L("Расширения файлов","File extensions"),L("Проводник покажет расширения вроде .pdf и .exe.","See endings like .pdf and .exe in File Explorer.")),
+        new("privacy.recent",L("Скрыть недавние файлы","Hide recent files"),L("Документы исчезнут из списка недавних в меню «Пуск». Сами файлы сохранятся.","Keep documents out of the Start menu’s recent list without deleting files.")),
+        new("performance.anim",L("Мгновенное сворачивание","Instant minimize"),L("Окна будут сворачиваться и разворачиваться без анимации.","Skip the animation when minimizing and restoring windows.")),
+        new("appearance.transparency",L("Непрозрачные панели","Solid panels"),L("Фон меню «Пуск» и панели задач станет однотонным.","Give the taskbar and Start menu a solid background.")),
+        new("appearance.dark",L("Тёмные приложения","Dark apps"),L("Приложения с поддержкой темы Windows перейдут на тёмный фон.","Use dark backgrounds in apps that follow the Windows theme.")),
+        new("core.hidden",L("Скрытые файлы","Hidden files"),L("Проводник покажет скрытые файлы и папки. Защищённые системные файлы останутся скрыты.","Show hidden files and folders in Explorer. Protected system files stay hidden."))
     ];
     string QuickLabel => L("Быстрая оптимизация", "Quick optimization");
     bool Available(Tweak t) => t.Enabled && !cfg.Disabled.Contains(t.Pack) && t.Incompatible(engine.Host.Build) == null;
-    string Failure => L("Не удалось применить настройки. Проверьте раздел «Бэкап» и обновите страницу.", "Could not apply settings. Check Backup and refresh the page.");
+    string Failure => L("Не удалось применить настройки. Проверьте раздел «История» и обновите страницу.", "Could not apply settings. Check History and refresh the page.");
     void Commit(Func<Transaction> change, Action? refresh = null)
     {
         if (writing || !ready || dismiss != null)
@@ -121,13 +121,13 @@ public partial class Shell
         var names = Stack(6, label, desc);
         names.VerticalAlignment = VerticalAlignment.Center;
         var grid = new Grid();
-        var box = Card(grid, 0);
+        var box = new Border { Child = grid, BorderBrush = Brush(Line), BorderThickness = new(0, 1, 0, 0), ClipToBounds = true };
         var glow = new Shimmer(A, B, cfg.Motion && cfg.Theme != 5, light) { IsVisible = enabled, IsHitTestVisible = false };
         bool updating = false;
         void Paint(bool active)
         {
             glow.IsVisible = active;
-            box.BorderBrush = active ? Fade(A, B) : Brush(Line);
+            desc.Foreground = Brush(active && !light ? "#c1c6d0" : Muted);
             label.Foreground = Brush(active ? A : Ink);
         }
         Paint(enabled);
@@ -152,26 +152,65 @@ public partial class Shell
             desc.Text = L("Сейчас недоступно. Проверьте версию Windows и включённые наборы.", "Unavailable. Check your Windows version and enabled packs.");
         AutomationProperties.SetHelpText(toggle, item.Help);
         grid.Children.Add(glow);
-        var icon = new Border { Child = Glyph(item.Icon, enabled ? A : Muted, 19), VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left, CornerRadius = new(11), Background = Brush(light ? "#0e001235" : "#0effffff"), Width = 37, Height = 37 };
-        var row = GridOf("50,*,Auto", icon, names, Margin(toggle, 12));
-        row.Margin = new Thickness(compact ? 18 : 20, compact ? 12 : 16);
+        var row = GridOf("*,Auto", names, Margin(toggle, 18));
+        row.Margin = new Thickness(10, 10, 5, 10);
         grid.Children.Add(row);
-        box.MinHeight = compact ? 75 : 124;
+        box.MinHeight = compact ? 79 : 72;
         return box;
     }
     void CatalogPage()
     {
-        var buttons = Row(10, Btn(Titles[6], () => Go(6), false, 29), Btn(Titles[7], () => Go(7), false, 35));
-        if (cfg.Advanced)
-            buttons.Children.Add(Btn(L("Все настройки", "All settings"), ExtendedCatalog));
-        Add(buttons);
+        string[] labels = [L("Все параметры", "All settings"), L("Быстродействие", "Games and speed"), L("Проводник", "File Explorer"), L("Оформление", "Appearance")];
+        int[][] groups = [[0, 1, 2, 3, 4, 5, 6, 7], [0, 1, 4], [2, 3, 7], [5, 6]];
+        var rail = Stack(4);
+        var list = Stack(0);
         var options = Manual;
-        for (int i = 0; i < options.Length; i += 2)
+        void Select(int selected)
         {
-            var pair = GridOf("*,*", ChoiceCard(options[i]), ChoiceCard(options[i + 1]));
-            pair.ColumnSpacing = 16;
-            Add(pair);
+            rail.Children.Clear();
+            list.Children.Clear();
+            for (int i = 0; i < labels.Length; i++)
+            {
+                int index = i;
+                bool active = selected == i;
+                var b = Link(labels[i], () => Select(index), active);
+                b.HorizontalAlignment = HorizontalAlignment.Stretch;
+                b.HorizontalContentAlignment = HorizontalAlignment.Left;
+                b.Height = 40;
+                b.Padding = new(14, 0);
+                if (active)
+                {
+                    b.Background = Brush(light ? "#dceafa" : "#22262c");
+                    b.Content = Txt(labels[i], 14, A, true);
+                }
+                rail.Children.Add(b);
+            }
+            rail.Children.Add(Margin(Divider(), 0, 17, 0, 13));
+            void Shortcut(string title, Action click, int icon)
+            {
+                var b = Link(title, click, false, icon);
+                b.HorizontalAlignment = HorizontalAlignment.Stretch;
+                b.HorizontalContentAlignment = HorizontalAlignment.Left;
+                b.Padding = new(14, 10);
+                rail.Children.Add(b);
+            }
+            Shortcut(Titles[6], () => Go(6), 29);
+            Shortcut(Titles[7], () => Go(7), 35);
+            if (cfg.Advanced)
+                Shortcut(L("Все настройки", "All settings catalog"), ExtendedCatalog, 30);
+            foreach (int i in groups[selected])
+                list.Children.Add(ChoiceCard(options[i]));
+            Fit(viewport.Bounds.Height);
         }
+        void Fit(double height)
+        {
+            foreach (var row in list.Children)
+                row.MinHeight = height < 650 ? 63 : 72;
+        }
+        viewport.SizeChanged += (_, ev) => Fit(ev.NewSize.Height);
+        Select(0);
+        var left = Stack(26, Txt("Windows", 30, Ink, true), rail);
+        Add(GridOf("235,*,Auto", left, Margin(list, 58, 0, 0), Space(0)));
     }
     string StateLabel(string key) => key switch
     {
@@ -185,8 +224,7 @@ public partial class Shell
     void ExtendedCatalog()
     {
         Go(2);
-        while (body.Children.Count > 1)
-            body.Children.RemoveAt(1);
+        body.Children.Clear();
         var search = Input(L("Найти настройку", "Find a setting"));
         var references = new CheckBox { Content = L("Включая справку", "Include reference"), VerticalAlignment = VerticalAlignment.Center };
         var list = Stack(12);
@@ -202,7 +240,7 @@ public partial class Shell
                 if (Available(t) && t.Source == "OptiVerf" && t.Risk == "Safe" && t.Steps.Length == 1 &&
                     t.Steps[0].Target.StartsWith(@"REG|HKCU\") && t.Preferred == "ON" && t.States.Contains("OFF"))
                 {
-                    var item = Manual.FirstOrDefault(c => c.Id == t.Id) ?? new Choice(t.Id, 14, Label(t), Description(t));
+                    var item = Manual.FirstOrDefault(c => c.Id == t.Id) ?? new Choice(t.Id, Label(t), Description(t));
                     var tile = ChoiceCard(item, true);
                     if (t.States.Contains("DEFAULT"))
                     {
@@ -264,8 +302,8 @@ public partial class Shell
             double w = Bounds.Width, h = Bounds.Height;
             double t = motion ? Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency : 0;
             double u = .5 - .5 * Math.Cos(Math.PI * t / 3.85), v = .5 - .5 * Math.Cos(Math.PI * (t + .6) / 4.15);
-            Bloom(dc, blue, w * (.02 + .32 * u), h * u, w * .68, h * 1.7, light ? .16 : .3);
-            Bloom(dc, pink, w * (.98 - .32 * v), h * (1 - v), w * .68, h * 1.7, light ? .13 : .26);
+            Bloom(dc, blue, w * (.02 + .32 * u), h * u, w * .68, h * 1.7, light ? .11 : .125);
+            Bloom(dc, pink, w * (.98 - .32 * v), h * (1 - v), w * .68, h * 1.7, light ? .095 : .1);
         }
     }
 }

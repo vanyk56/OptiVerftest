@@ -17,9 +17,6 @@ public partial class Shell
     Aurora? sky;
     Wordmark? word;
     Image? emblem;
-    Ring? ring;
-    TextBlock? scoreLabel;
-    int scoreValue;
     double introTime = 10;
     static double Unit(double x) => Clamp(x, 0, 1);
     static double Ease(double a, double b, double t)
@@ -38,7 +35,7 @@ public partial class Shell
             return;
         double q = 1 - Ease(7.73, 8.85, introTime);
         double x = w * 200 / 1220 * q, y = h * 150 / 804 * q;
-        double r = WindowState == WindowState.Maximized && q == 0 ? 0 : 26;
+        double r = WindowState == WindowState.Maximized ? 26 * q : 10 + 16 * q;
         var bounds = new Rect(x, y, w - 2 * x, h - 2 * y);
         int Px(double amount) => (int)Round(amount * RenderScaling);
         var next = (Px(x), Px(y), Px(w - x) + 1, Px(h - y) + 1, Px(2 * r));
@@ -89,7 +86,7 @@ public partial class Shell
         tick.Tick += (_, _) =>
         {
             double t = watch.Elapsed.TotalSeconds;
-            if (t >= 9.76)
+            if (t >= 8.95)
                 dismiss?.Invoke();
             else
                 IntroFrame(t);
@@ -112,13 +109,6 @@ public partial class Shell
             frame.IsEnabled = true;
         if (emblem != null)
             emblem.Opacity = Ease(8.76, 8.91, t);
-        if (page == 0 && ring != null && scoreLabel != null)
-        {
-            ring.Value = (int)Round(scoreValue * Ease(8.46, 9.76, t));
-            ring.InvalidateVisual();
-            if (scoreLabel.Text != "—")
-                scoreLabel.Text = ring.Value.ToString();
-        }
     }
 
     // Reference coordinates, gradients and easing from OptiVerf_UI/main.cpp.

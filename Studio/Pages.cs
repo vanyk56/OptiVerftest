@@ -129,6 +129,20 @@ public partial class Shell
                 Add(Head(L("Изменения не нужны", "No changes needed")));
         });
     }
+    Control SettingLine(string name, Control action, string? help = null)
+    {
+        var heading = Txt(name, 15, Ink, true, true);
+        var label = help == null ? Stack(0, heading) : Stack(6, heading, Hint(help));
+        label.VerticalAlignment = VerticalAlignment.Center;
+        return new Border { Child = GridOf("*,Auto", Margin(label, 0, 0, 24), action), BorderBrush = Brush(Line), BorderThickness = new(0, 1, 0, 0), Padding = new(4, 14), MinHeight = 68 };
+    }
+    void Group(string title, params Control[] rows)
+    {
+        var col = Stack(0, rows);
+        var text = Txt(title, 16, Muted, true, true);
+        text.VerticalAlignment = VerticalAlignment.Top;
+        Add(GridOf("220,*", Margin(text, 0, 21, 20), Margin(col, 22)));
+    }
     void Rust()
     {
         var exe = Input("RustClient.exe", cfg.Rust);
@@ -154,10 +168,23 @@ public partial class Shell
                 Save();
             }
         }));
-        Add(Card(GridOf("*,Auto", Stack(6, Head(L("Файл игры", "Game file")), selected), Row(8, pick, Btn(L("Найти в Steam", "Find in Steam"), () => { exe.Text = ""; Save(); Go(1); })))));
-        Section(L("Игровой профиль", "Gaming profile"), L("Включает игровой режим и выбирает производительную видеокарту для Rust. Подключите питание. Совместимость с античитом не проверена.", "Enable Game Mode and prefer the faster GPU for Rust. Connect AC power. Anti-cheat compatibility has not been tested."), Row(10, Btn(L("Посмотреть план", "Review plan"), () => PreviewProfile("builtin.rust"), true, 13), Btn("Game Guard", () => Go(8)), Btn(Titles[9], () => Go(9))));
+        Group(L("Установка", "Installation"), new Border
+        {
+            BorderBrush = Brush(Line),
+            BorderThickness = new(0, 1, 0, 0),
+            Padding = new(4, 18),
+            Child = GridOf("*,Auto", Stack(6, Txt(L("Файл игры", "Game file"), 15, Ink, true), selected), Row(8, pick, Btn(L("Найти в Steam", "Find in Steam"), () => { exe.Text = ""; Save(); Go(1); })))
+        });
+        Group(L("Профиль Windows", "Windows profile"),
+            SettingLine(L("Игровой режим и видеокарта", "Game Mode and graphics"), Btn(L("Посмотреть план", "Review plan"), () => PreviewProfile("builtin.rust"), true),
+                L("Для Rust будет выбрана производительная видеокарта. Подключите питание. Совместимость с античитом не проверена.", "Prefer the faster GPU for Rust. Connect AC power. Anti-cheat compatibility has not been tested.")));
         if (cfg.Advanced)
-            Section(L("Соревновательный профиль", "Competitive profile"), L("Меняет полноэкранный режим и планирование графики. Потребуются точка восстановления и перезагрузка. Для сетевых изменений укажите адаптер.", "Adjust fullscreen mode and GPU scheduling. Requires a restore point and restart. Specify an adapter for network changes."), guid, Btn(L("Расширенный план", "Extended plan"), () => { Save(); PreviewProfile("builtin.rust-competitive"); }));
+            Group(L("Для соревнований", "Competitive"),
+                SettingLine(L("Полноэкранный режим и графика", "Fullscreen and graphics"), Btn(L("Расширенный план", "Extended plan"), () => { Save(); PreviewProfile("builtin.rust-competitive"); }),
+                  L("Потребуются точка восстановления и перезагрузка. Сетевые параметры меняются только при выборе адаптера.", "Requires a restore point and restart. Network changes require an adapter.")), guid);
+        Group(L("Дополнительно", "More"),
+            SettingLine(L("Настройки на время игры", "Temporary settings"), Link("Game Guard", () => Go(8), false, 26), L("Возвращает прежний план питания после выхода из игры.", "Restore your power plan when you exit the game.")),
+            SettingLine(L("Сравнение производительности", "Performance comparison"), Link(Titles[9], () => Go(9), false, 26), L("Сопоставьте частоту кадров до и после изменений.", "Compare frame rates before and after the changes.")));
     }
     void Backup()
     {
@@ -174,20 +201,28 @@ public partial class Shell
             list.Children.Clear();
             foreach (var t in tx.Where(t => (Friendly(t.Name) + " " + StatusText(t.Status) + " " + t.Started.LocalDateTime.ToString("g")).Contains(search.Text ?? "", StringComparison.OrdinalIgnoreCase)))
             {
-                var info = Stack(6, Head(Friendly(t.Name)), Hint($"{t.Started.LocalDateTime:g}   ·   {StatusText(t.Status)}"));
+                var info = Stack(6, Txt(Friendly(t.Name), 15, Ink, true, true), Hint(StatusText(t.Status)));
                 var actions = Row(10);
                 if (t.Status is not ("Restored" or "Corrupt"))
                     actions.Children.Add(Btn(L("Откат", "Restore"), () => Undo(t.Id), false, 28));
                 if (t.Status == "RecoveryRequired")
                     info.Children.Add(Hint(L("Часть значений не удалось вернуть. Сохраните отчёт для проверки.", "Some values could not be restored. Save a report to review them.")));
-                list.Children.Add(Card(GridOf("*,Auto", info, actions)));
+                list.Children.Add(new Border
+                {
+                    Padding = new(4, 15),
+                    BorderThickness = new(0, 1, 0, 0),
+                    BorderBrush = Brush(Line),
+                    Child = GridOf("210,*,Auto", Hint(t.Started.LocalDateTime.ToString(cfg.English ? "yyyy-MM-dd   HH:mm" : "dd.MM.yyyy   HH:mm")), info, actions)
+                });
             }
         }
-        Section(L("Снимки и восстановление", "Snapshots and recovery"), L("Перед каждой записью сохраняется исходное значение. В журнале только операции OptiVerf.", "Every change saves its original value. Only OptiVerf actions are tracked."), Row(10, Btn(L("Откатить всё", "Restore all"), () => Undo("all"), false, 28), Btn(L("Экспорт JSON", "Export JSON"), () => Export("history.json", tx))));
+        var tools = Row(10, Btn(L("Откатить всё", "Restore all"), () => Undo("all"), false, 28), Btn(L("Экспорт JSON", "Export JSON"), () => Export("history.json", tx)));
+        tools.Children[0].IsEnabled = tx.Any(t => t.Status is not ("Restored" or "Corrupt"));
+        Add(GridOf("*,Auto", Hint(L("Здесь сохраняются исходные значения параметров перед изменением.", "Original values are saved here before each change.")), tools));
         if (!engine.Sim)
             Add(Btn(L("Создать точку восстановления Windows", "Create Windows restore point"), () => _ = Run(async () => { await Task.Run(Opti.Windows.RestorePoint); Notify(L("Точка создана", "Restore point created")); })));
         if (tx.Length == 0)
-            Add(Hint(L("Здесь появятся снимки после первого изменения.", "Snapshots appear after the first change.")));
+            Add(Divider(), Margin(Txt(L("Изменений пока нет", "No changes yet"), 18, Muted), 0, 34));
         else
         {
             Add(search, list);
@@ -308,25 +343,49 @@ public partial class Shell
             db.Save();
             Go(5);
         }
-        var theme = new WrapPanel();
-        var list = new[] { "Aurora", "Nebula", "Mono", "Mint", L("Светлая", "Light"), L("Контраст", "Contrast") };
-        for (int i = 0; i < 6; i++)
+        var theme = Row(12);
+        var names = new[] { "Aurora", "Nebula", "Mono", "Mint", L("Светлая", "Light"), L("Контраст", "Contrast") };
+        for (int i = 0; i < names.Length; i++)
         {
             int j = i;
-            theme.Children.Add(Margin(Btn(list[i], () => { cfg.Theme = j; Save(); }, cfg.Theme == i), 0, 0, 8, 6));
+            var button = Btn(names[i], () => { cfg.Theme = j; Save(); });
+            button.Content = new Border
+            {
+                Child = j == cfg.Theme ? Glyph(27, j == 4 ? "#ffffff" : "#101114", 16) : null,
+                Width = 40,
+                Height = 27,
+                CornerRadius = new(4),
+                Background = Fade(colors[j][0], colors[j][1])
+            };
+            button.Padding = new(3);
+            button.Background = Brushes.Transparent;
+            button.BorderBrush = Brush(cfg.Theme == j ? Ink : "Transparent");
+            ToolTip.SetTip(button, names[i]);
+            theme.Children.Add(button);
         }
-        Section(L("Оформление", "Appearance"), "OptiVerf • Studio", theme, Row(10, Btn("Русский", () => { cfg.English = false; Save(); }, !cfg.English), Btn("English", () => { cfg.English = true; Save(); }, cfg.English)));
-        Add(Row(10, Btn(L("Посмотреть заставку", "Play intro"), Intro), Txt(L("Анимация", "Animation")), Switch(L("Анимация", "Animation"), cfg.Motion, on => { cfg.Motion = on; Save(); })));
-        Section(L("Режим работы", "Workspace"), L("В расширенном меню доступны инструменты диагностики, замеры, каталог паков и профили.", "Advanced navigation includes diagnostics, measurements, packs and profiles."),
-          Row(10, Btn(L("Просто", "Simple"), () => { cfg.Advanced = false; Save(); }, !cfg.Advanced), Btn(L("Продвинутый", "Advanced"), () => { cfg.Advanced = true; Save(); }, cfg.Advanced)),
-          Row(10, Txt(L("Сворачивать в трей при закрытии", "Minimize to tray on close")), Switch("Tray", cfg.Tray, on => { cfg.Tray = on; db.Save(); })));
-        Section(L("Хранилище", "Storage"), L("Работает локально. Данные не отправляются. Ранний выпуск без цифровой подписи.", "Local only. No data uploads. Unsigned preview build."), Row(10, Btn(Titles[20], () => Go(20)), Btn(L("Выход", "Exit"), () => { cfg.Tray = false; Close(); })));
+        var locale = new ComboBox { ItemsSource = new[] { "Русский", "English" }, SelectedIndex = cfg.English ? 1 : 0, MinWidth = 152 };
+        locale.SelectionChanged += (_, _) => { if (locale.SelectedIndex >= 0) { cfg.English = locale.SelectedIndex == 1; Save(); } };
+        Control Toggle(string title, bool initial, Action<bool> apply, string? explanation = null) => SettingLine(title, Switch(title, initial, apply), explanation);
+        Group(L("Оформление", "Appearance"),
+            SettingLine(L("Цветовая тема", "Color theme"), theme, names[cfg.Theme]),
+            SettingLine(L("Язык", "Language"), locale),
+            SettingLine(L("Анимация", "Animation"), Row(14, Link(L("Посмотреть заставку", "Play intro"), Intro), Switch(L("Анимация", "Animation"), cfg.Motion, on => { cfg.Motion = on; Save(); })), L("Заставка при запуске и подсветка переключателей.", "Startup animation and switch lighting.")));
+        Group(L("Приложение", "Application"),
+            Toggle(L("Продвинутый режим", "Advanced mode"), cfg.Advanced, on => { cfg.Advanced = on; Save(); }, L("Добавляет меню «Инструменты» и полный каталог Windows.", "Adds the Tools menu and the full Windows catalog.")),
+            Toggle(L("При закрытии сворачивать в трей", "Minimize to tray on close"), cfg.Tray, on => { cfg.Tray = on; db.Save(); }),
+            SettingLine(L("Наборы настроек", "Settings packs"), Link(L("Управление", "Manage"), () => Go(20), false, 26)));
+        Group("OptiVerf 0.3.0", SettingLine(L("Данные хранятся на компьютере", "Your data stays on this PC"), Btn(L("Выход", "Exit"), () => { cfg.Tray = false; Close(); }), L("Предварительная версия без цифровой подписи.", "Unsigned preview build.")));
     }
     void MemoryPage()
     {
-        var (total, free) = Machine.Memory();
-        Section($"{(total - free) / 1073741824d:F1} / {total / 1073741824d:F1} GB", L("Физическая память. Обновление графика каждые две секунды.", "Physical memory. Chart updates every two seconds."), line = new Chart(samples, Fade(A, B)) { Height = 170 });
-        Inspect("memory");
+        memoryReading = Txt("—", 32, Ink, true);
+        memoryPercent = Txt("—", 28, A, true);
+        line = new Chart(samples, Brush(A), Brush(Line)) { Height = 208 };
+        Add(GridOf("*,Auto", memoryReading, memoryPercent), line,
+            GridOf("*,Auto", Hint(L("Загрузка физической памяти", "Physical memory usage")), Hint(L("Обновление каждые 2 секунды", "Updates every 2 seconds"))));
+        MemoryTick(false);
+        if (OperatingSystem.IsWindows())
+            Inspect("memory");
     }
     void Clean()
     {
@@ -409,6 +468,13 @@ public partial class Shell
             if (dest != body)
                 return;
             dest.Children.Remove(loading);
+            if (what == "memory")
+            {
+                Add(Margin(Head(L("Модули памяти", "Memory modules")), 0, 20));
+                foreach (var module in rows)
+                    Add(Divider(), Hint(module));
+                return;
+            }
             if (what == "apps")
             {
                 Section(L("Удаление для текущего пользователя", "Current-user removal"), L("Сначала выберите соответствующий подписанный установщик .appx. Для отката сохраняются установщик и манифест. Данные приложения могут быть потеряны.", "Select a matching signed .appx first. Backup includes the installer and manifest. App data may be lost."));

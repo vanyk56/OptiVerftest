@@ -22,14 +22,14 @@ public partial class Shell : Window
     Catalog db => engine.Catalog;
     Settings cfg => db.Settings;
     readonly string[] paths = Files.Resource<string[]>("icons.json");
-    static readonly string[][] colors = [["#8ddcff", "#ffabd5"], ["#9eabff", "#e1b4ff"], ["#fbfcff", "#acb4c4"], ["#8bf4c2", "#8ad8ff"], ["#176297", "#9e337b"], ["#00ffff", "#ffff00"]];
+    static readonly string[][] colors = [["#95d4ff", "#efafd2"], ["#9eabff", "#e1b4ff"], ["#fbfcff", "#acb4c4"], ["#8bf4c2", "#8ad8ff"], ["#176297", "#9e337b"], ["#00ffff", "#ffff00"]];
     string A => colors[cfg.Theme][0]; string B => colors[cfg.Theme][1];
     bool light => cfg.Theme == 4;
-    string BG => light ? "#f1f5fb" : cfg.Theme == 5 ? "#000000" : "#090a11";
-    string PanelBg => light ? "#ffffff" : cfg.Theme == 5 ? "#000000" : "#e5161822";
-    string Line => light ? "#c5ceda" : cfg.Theme == 5 ? "#ffffff" : "#303340";
-    string Muted => light ? "#425065" : cfg.Theme == 5 ? "#ffffff" : "#acb7ce";
-    string Ink => light ? "#14182a" : "#f3f6ff";
+    string BG => light ? "#f1f5fb" : cfg.Theme == 5 ? "#000000" : "#101114";
+    string PanelBg => light ? "#ffffff" : cfg.Theme == 5 ? "#000000" : "#17181c";
+    string Line => light ? "#c5ceda" : cfg.Theme == 5 ? "#ffffff" : "#2c2e34";
+    string Muted => light ? "#425065" : cfg.Theme == 5 ? "#ffffff" : "#a4a8b2";
+    string Ink => light ? "#14182a" : "#f4f5f7";
     string L(string ru, string en) => cfg.English ? en : ru;
     static IBrush Brush(string c) => Avalonia.Media.Brush.Parse(c);
     static LinearGradientBrush Fade(string a, string b) => new() { StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative), EndPoint = new RelativePoint(1, .25, RelativeUnit.Relative), GradientStops = [new(Color.Parse(a), 0), new(Color.Parse(b), 1)] };
@@ -59,38 +59,32 @@ public partial class Shell : Window
         }
         return g;
     }
-    Border Card(Control c, double pad = 18, IBrush? fill = null) => new() { Child = c, Background = fill ?? Brush(PanelBg), BorderBrush = Brush(Line), BorderThickness = new(1), CornerRadius = new(17), Padding = new(pad), ClipToBounds = true };
+    Border Card(Control c, double pad = 18, IBrush? fill = null) => new() { Child = c, Background = fill ?? Brush(PanelBg), BorderBrush = Brush(Line), BorderThickness = new(1), CornerRadius = new(7), Padding = new(pad), ClipToBounds = true };
     Shape Glyph(int i, string? color = null, double size = 17) => new() { Data = Geometry.Parse(paths[i]), Width = size, Height = size, Stretch = Stretch.Uniform, Stroke = Brush(color ?? A), StrokeThickness = 1.55, StrokeLineCap = PenLineCap.Round, VerticalAlignment = V.Center };
     Button Btn(string label, Action click, bool primary = false, int icon = 0)
     {
         string c = primary ? (light ? "#ffffff" : "#0c1222") : Ink;
-        var b = new Button { Background = primary ? Fade(A, B) : Brush(light ? "#eff3fa" : "#242836"), Foreground = Brush(c), Padding = new(primary ? 19 : 14, 9), BorderBrush = primary ? null : Brush(Line), BorderThickness = new(primary ? 0 : 1), CornerRadius = new(11), VerticalAlignment = V.Center, HorizontalContentAlignment = H.Center, MinHeight = primary ? 44 : 34, Cursor = new Cursor(StandardCursorType.Hand) };
-        var text = Txt(label, 13, c, true);
+        var b = new Button { Background = primary ? Brush(A) : Brush(light ? "#ffffff" : "#202126"), Foreground = Brush(c), Padding = new(primary ? 19 : 14, 9), BorderBrush = primary ? null : Brush(Line), BorderThickness = new(primary ? 0 : 1), CornerRadius = new(6), VerticalAlignment = V.Center, HorizontalContentAlignment = H.Center, MinHeight = primary ? 44 : 34, Cursor = new Cursor(StandardCursorType.Hand) };
+        var text = Txt(label, primary ? 14 : 13, c, primary);
         b.Content = icon == 0 ? text : Row(10, Glyph(icon, c, 15), text);
         AutomationProperties.SetName(b, label);
         b.Click += (_, _) => Safe(click);
         return b;
     }
-    Button Flat(string text, Action click, int icon = 0, bool active = false)
+    Button Link(string name, Action click, bool active = false, int icon = 0)
     {
-        var b = Btn(text, click, false, icon);
-        b.HorizontalAlignment = H.Stretch;
-        b.HorizontalContentAlignment = H.Left;
-        b.MinHeight = 44;
-        b.Background = active ? Fade(light ? "#dceefa" : "#223349", light ? "#ffeafb" : "#2d273b") : Brush("Transparent");
-        b.BorderBrush = active ? Brush(Line) : null;
-        b.Foreground = Brush(active ? Ink : Muted);
-        var label = Row(14, Glyph(icon, active ? A : Muted), Txt(text, 14, active ? Ink : Muted, active));
-        if (active)
-        {
-            b.Padding = new(0, 9);
-            b.Content = Row(12, new Border { Width = 3, Height = 23, CornerRadius = new(2), Background = Fade(A, B) }, label);
-        }
-        else
-            b.Content = label;
+        var b = Btn(name, click);
+        b.Background = Brushes.Transparent;
+        b.BorderBrush = null;
+        b.MinHeight = 32;
+        b.Padding = new(10, 6);
+        string color = active ? Ink : Muted;
+        var text = Txt(name, 14, color, active);
+        b.Content = icon == 0 ? text : Row(9, Glyph(icon, color, 15), text);
         return b;
     }
-    TextBox Input(string placeholder, string value = "") => new() { Text = value, Watermark = placeholder, CornerRadius = new(9), FontSize = 14, Padding = new(12, 9), Background = Brush(light ? "#ffffff" : "#101422"), Foreground = Brush(Ink), BorderBrush = Brush(Line) };
+    Border Divider(bool vertical = false) => new() { Background = Brush(Line), Height = vertical ? double.NaN : 1, Width = vertical ? 1 : double.NaN };
+    TextBox Input(string placeholder, string value = "") => new() { Text = value, Watermark = placeholder, CornerRadius = new(5), FontSize = 14, Padding = new(12, 9), Background = Brush(light ? "#ffffff" : "#15161a"), Foreground = Brush(Ink), BorderBrush = Brush(Line) };
     ScrollViewer Scroll(Control child) => new() { Content = child, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
     static Control Space(double width) => new Border { Width = width };
     static new T Margin<T>(T c, double l, double t = 0, double r = 0, double b = 0) where T : Control
@@ -98,11 +92,13 @@ public partial class Shell : Window
         c.Margin = new(l, t, r, b);
         return c;
     }
+    ScrollViewer viewport = null!;
     int returnPage;
     int page; string? message; Machine? pc;
     StackPanel body = null!; TextBlock? ram, ramInfo, status;
     readonly List<double> samples = [];
     Chart? line;
+    ProgressBar? loadBar;
     CancellationTokenSource? guard; Task? watch;
     string guardState = "Off";
     bool ready, closing;
@@ -258,70 +254,124 @@ public partial class Shell : Window
         }
         catch (Exception e) { Notify(e.Message); }
     }
-    void MemoryTick()
+    TextBlock? memoryReading, memoryPercent;
+    void MemoryTick(bool record = true)
     {
         var (total, free) = Machine.Memory();
         if (total == 0)
             return;
         var used = (total - free) / (double)total;
-        samples.Add(used);
+        if (record || samples.Count == 0)
+            samples.Add(used);
         if (samples.Count > 56)
             samples.RemoveAt(0);
+        if (loadBar != null)
+            loadBar.Value = used;
         if (ram != null)
-            ram.Text = used.ToString("P0");
+            ram.Text = $"{used * 100:F0}%";
         if (ramInfo != null)
-            ramInfo.Text = $"{(total - free) / 1073741824d:F1} / {total / 1073741824d:F1} GB";
+            ramInfo.Text = $"{(total - free) / 1073741824d:F1} / {total / 1073741824d:F1} " + L("ГБ", "GB");
+        if (memoryPercent != null && memoryReading != null)
+        {
+            memoryReading.Text = ramInfo?.Text;
+            memoryPercent.Text = ram?.Text;
+        }
         line?.InvalidateVisual();
     }
-    string[] Titles => [L("Обзор", "Overview"), "Rust", "Windows", L("Память", "Memory"), L("Бэкап", "Backup"), L("Настройки", "Settings"), L("Профили", "Profiles"), L("Очистка", "Cleanup"), "Game Guard", L("Замеры", "Measurements"), L("Оборудование", "Hardware"), "AMD PBO", "BIOS", L("Службы", "Services"), L("Задачи", "Tasks"), L("Автозагрузка", "Startup"), "Appx", L("Сеть", "Network"), L("Питание", "Power"), L("События", "Events"), L("Паки", "Packs"), L("Устройства", "Devices"), L("План изменений", "Review plan"), L("Новый профиль", "New profile")];
-    static int[] icons = [12, 13, 14, 15, 16, 17, 29, 35, 16, 34, 18, 18, 31, 30, 29, 21, 31, 14, 21, 29, 31, 19];
+    string[] Titles => [L("Обзор", "Overview"), "Rust", "Windows", L("Память", "Memory"), L("История", "History"), L("Настройки", "Settings"), L("Профили", "Profiles"), L("Очистка", "Cleanup"), "Game Guard", L("Замеры", "Measurements"), L("Оборудование", "Hardware"), "AMD PBO", "BIOS", L("Службы", "Services"), L("Задачи", "Tasks"), L("Автозагрузка", "Startup"), "Appx", L("Сеть", "Network"), L("Питание", "Power"), L("События", "Events"), L("Паки", "Packs"), L("Устройства", "Devices"), L("План изменений", "Review plan"), L("Новый профиль", "New profile")];
     Control Brand()
     {
-        var logo = emblem = new Image { Source = new Bitmap(AssetLoader.Open(new Uri("avares://OptiVerf.Studio/logo.png"))), Width = 37, Height = 37 };
-        var word = new Shape { Data = Geometry.Parse(string.Join(" ", paths.Take(8))), Fill = Fade(A, B), Width = 107, Height = 27, Stretch = Stretch.Uniform, VerticalAlignment = V.Center };
-        return Row(7, logo, word, Txt("v0.2", 12, Muted, true));
+        var logo = emblem = new Image { Source = new Bitmap(AssetLoader.Open(new Uri("avares://OptiVerf.Studio/logo.png"))), Width = 36, Height = 36 };
+        var word = new Shape { Data = Geometry.Parse(string.Join(" ", paths.Take(8))), Fill = Brush(Ink), Width = 95, Height = 25, Stretch = Stretch.Uniform, VerticalAlignment = V.Center };
+        return Row(5, logo, word);
+    }
+    Button Tool(int icon, string name, Action action, bool selected = false)
+    {
+        var b = Link(name, action);
+        b.Width = 36;
+        b.Height = 36;
+        b.Padding = new(0);
+        b.Content = icon == 23 ? new Border { Width = 12, Height = 1, Background = Brush(Muted) } : Glyph(icon, selected ? A : Muted, icon >= 23 && icon <= 25 ? 12 : 17);
+        ToolTip.SetTip(b, name);
+        return b;
+    }
+    void ShowTools(Button trigger)
+    {
+        var menu = new Flyout { Placement = PlacementMode.Bottom };
+        StackPanel Links(string title, params int[] pages)
+        {
+            var links = Stack(1, Margin(Txt(title, 12, Muted, true), 10, 8, 0, 7));
+            foreach (int i in pages)
+            {
+                var item = Link(Titles[i], () => { menu.Hide(); Go(i); }, i == page);
+                item.HorizontalAlignment = H.Stretch;
+                item.HorizontalContentAlignment = H.Left;
+                item.MinHeight = 35;
+                links.Children.Add(item);
+            }
+            return links;
+        }
+        menu.Content = GridOf("200,1,220",
+             Stack(12, Links(L("Приложение", "App"), 6, 7, 9, 8), Divider(), Links(L("Этот компьютер", "This PC"), 10, 21, 11, 12)),
+             Divider(true),
+             Margin(Stack(12, Links("Windows", 13, 14, 15, 16), Divider(), Links(L("Система", "System"), 17, 18, 19, 20)), 16));
+        menu.ShowAt(trigger);
     }
     Control Bar()
     {
-        Button Box(int icon, string name, Action a)
+        var tabs = Row(cfg.Advanced ? 2 : 10);
+        int current = page == 22 ? returnPage : page;
+        if (!cfg.Advanced && current >= 6)
+            current = current switch
+            {
+                6 or 7 or 23 => 2,
+                8 or 9 => 1,
+                20 => 5,
+                _ => 0
+            };
+        foreach (var i in new[] { 0, 2, 1, 3, 4, 6 })
         {
-            var b = Btn(name, a);
-            b.Padding = new(10);
-            b.Content = icon == 23 ? new Border { Width = 12, Height = 1, Background = Brush(Ink) } : Glyph(icon, Ink, 12);
-            b.Background = null;
-            b.BorderBrush = null;
-            return b;
+            if (i == 6 && !cfg.Advanced)
+                continue;
+            bool selected = i == 6 ? current >= 6 : i == current;
+            var title = i == 6 ? L("Инструменты", "Tools") : Titles[i];
+            Button button = null!;
+            button = Link(title, () => { if (i == 6) ShowTools(button); else Go(i); }, selected);
+            button.Height = 42;
+            if (i == 6)
+                button.Content = Row(7, Txt(title, 14, selected ? Ink : Muted, selected), new Border { Child = Glyph(26, Muted, 10), RenderTransform = new RotateTransform(90) });
+            var tab = new Grid { Height = 63 };
+            tab.Children.Add(button);
+            if (selected)
+                tab.Children.Add(new Border { Height = 2, Margin = new(9, 0), VerticalAlignment = V.Bottom, Background = Brush(A) });
+            tabs.Children.Add(tab);
         }
-        status = Txt(State(), 13, Muted, true);
-        var tools = Row(6, Txt("●", 13, A), status, Space(5), Box(22, L("Заставка", "Intro"), Intro), Space(6), Box(23, "Minimize", () => WindowState = WindowState.Minimized), Box(24, "Maximize", Maximize), Box(25, "Close", Close));
-        var bar = new Border { Child = GridOf("*,Auto", Brand(), tools), Background = Brush(light ? "#ffffff" : "#0d1019"), BorderBrush = Brush(Line), BorderThickness = new(0, 0, 0, 1), Padding = new(19, 0, 12, 0) };
+        var buttons = Row(3, Tool(22, L("Обновить", "Refresh"), Refresh), Tool(17, Titles[5], () => Go(5), page == 5),
+            Margin(new Border { Height = 19, Width = 1, Background = Brush(Line) }, 9, 0, 9), Tool(23, L("Свернуть", "Minimize"), () => WindowState = WindowState.Minimized),
+            Tool(24, L("Развернуть", "Maximize"), Maximize), Tool(25, L("Закрыть", "Close"), Close));
+        var bar = new Border
+        {
+            Child = GridOf(cfg.Advanced ? "157,Auto,*,Auto" : "180,Auto,*,Auto", Brand(), tabs, Space(1), buttons),
+            Background = Brush(light ? "#ffffff" : "#0d0e11"),
+            BorderBrush = Brush(Line),
+            BorderThickness = new(0, 0, 0, 1),
+            Padding = new(20, 0, 12, 0)
+        };
         bar.PointerPressed += (_, e) => { if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) { if (e.ClickCount == 2) Maximize(); else BeginMoveDrag(e); } };
         return bar;
     }
     string State() => guardState != "Off" ? "Guard · " + guardState : engine.Sim ? L("Песочница", "Sandbox") : L("Локальный режим", "Local mode");
     void Maximize() => WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
-    Control Nav()
+    Control Footer()
     {
-        var nav = Stack(7);
-        void Add(int i) => nav.Children.Add(Flat(Titles[i], () => Go(i), icons[i], page == i));
-        for (int i = 0; i < 5; i++)
-            Add(i);
-        if (cfg.Advanced)
-        {
-            nav.Children.Add(Margin(Txt(L("ИНСТРУМЕНТЫ", "TOOLS"), 11, Muted, true), 14, 15, 0, 4));
-            for (int i = 6; i <= 21; i++)
-                Add(i);
-        }
-        ram = Txt("—", 13, A, true);
-        ramInfo = Txt("—", 13, Muted, true);
-        line = new Chart(samples, Fade(A, B)) { Height = 40 };
-        var live = Card(Stack(10, GridOf("*,Auto", Txt(L("Загрузка ОЗУ", "Memory"), 12, Muted, true), ram), line, ramInfo), 13);
-        var bottom = Stack(12, live, new Border { Height = 1, Background = Brush(Line) }, Flat(Titles[5], () => Go(5), 17, page == 5));
-        var panel = new Grid { RowDefinitions = new("*,Auto") };
-        panel.Children.Add(Scroll(nav));
-        Grid.SetRow(bottom, 1);
-        panel.Children.Add(bottom);
-        return new Border { Child = panel, Padding = new(14, 24, 14, 18), Background = Brush(light ? "#edf3fc" : "#d50d121e"), BorderBrush = Brush(Line), BorderThickness = new(0, 0, 1, 0) };
+        status = Txt(State(), 12, Muted);
+        ram = Txt("—", 12, Ink, true);
+        ramInfo = Txt("—", 12, Muted);
+        loadBar = new ProgressBar { Minimum = 0, Maximum = 1, Height = 4, MinHeight = 0, MinWidth = 0, Width = 100, Foreground = Brush(A), Background = Brush(Line), VerticalAlignment = V.Center };
+        var left = Row(10, new Border { Width = 6, Height = 6, CornerRadius = new(3), Background = Brush(engine.Sim ? B : A) }, status,
+           Margin(new Border { Height = 14, Width = 1, Background = Brush(Line) }, 6, 0, 6), Txt("OptiVerf  0.3.0", 12, Muted));
+        var right = Row(12, Txt(L("ОЗУ", "RAM"), 12, Muted), ram, loadBar, ramInfo);
+        return new Border { Child = GridOf("*,Auto", left, right), BorderBrush = Brush(Line), BorderThickness = new(0, 1, 0, 0), Padding = new(29, 0), Background = Brush(light ? "#ffffff" : "#0d0e11") };
     }
     public void Go(int index, string? note = null)
     {
@@ -334,28 +384,27 @@ public partial class Shell : Window
         Foreground = Brush(Ink);
         if (index == 22)
             returnPage = previousPage;
-        var header = GridOf("*,Auto", Txt(Titles[index], 29, Ink, true), index >= 22 ? Btn(L("Назад", "Back"), () => Go(index == 22 ? returnPage : 6), false, 28) : Btn(L("Обновить", "Refresh"), Refresh, false, 22));
-        body = Stack(index == 0 ? 13 : 16, Margin(header, 0, 0, 0, 7));
+        line = null;
+        memoryReading = memoryPercent = null;
+        body = Stack(index == 0 ? 0 : 16);
+        if (index != 0 && index != 2)
+        {
+            var title = Txt(Titles[index], 29, Ink, true);
+            Control header = index >= 22 ? GridOf("*,Auto", title, Link(L("Назад", "Back"), () => Go(index == 22 ? returnPage : 6), false, 28)) : title;
+            body.Children.Add(Margin(header, 0, 0, 0, 9));
+        }
         if (!string.IsNullOrEmpty(note))
             Notify(note);
-        var main = GridOf("207,*", Nav(), Scroll(Margin(body, 31, 30, 30, 30)));
-        var root = new Grid { RowDefinitions = new("63,*") };
+        var main = viewport = Scroll(new Border { MaxWidth = 1350, Padding = index == 0 ? new Thickness(0) : new Thickness(46, 32, 46, 36), Child = body });
+        var root = new Grid { RowDefinitions = new("64,*,38") };
         root.Children.Add(Bar());
         Grid.SetRow(main, 1);
         root.Children.Add(main);
-        if (!light && cfg.Theme != 5)
-        {
-            var backdrop = new Grid();
-            backdrop.Children.Add(new Border { Background = Glow((0, "30" + A[1..]), (1, "00" + A[1..])), Margin = new(-610, -420, 500, 165) });
-            backdrop.Children.Add(new Border { Background = Glow((0, "2b" + B[1..]), (1, "00" + B[1..])), Margin = new(565, 200, -540, -310) });
-            Grid.SetRowSpan(backdrop, 2);
-            root.Children.Insert(0, backdrop);
-        }
-        var dots = new Pattern(Brush(light ? "#cedaea" : "#242837"));
-        Grid.SetRow(dots, 1);
-        root.Children.Insert(root.Children.Count - 2, dots);
+        var footer = Footer();
+        Grid.SetRow(footer, 2);
+        root.Children.Add(footer);
         frame.Content = cfg.Scale == 1 ? root : new LayoutTransformControl { Child = root, LayoutTransform = new ScaleTransform(cfg.Scale, cfg.Scale) };
-        MemoryTick();
+        MemoryTick(false);
         Safe(() =>
         {
             switch (index)
@@ -426,35 +475,16 @@ public partial class Shell : Window
         var checks = QuickIds.Select(id => db.Items[id]).Where(Available).Select(t => (t.Id, state: engine.Detect(t))).Where(pair => pair.state is "Active" or "Inactive").ToArray();
         var ids = checks.Select(x => x.Id).ToArray();
         var count = checks.Count(x => x.state == "Active");
-        int score = scoreValue = ids.Length == 0 ? 0 : 100 * count / ids.Length;
-        var meter = new Grid { Width = 126, Height = 126, HorizontalAlignment = H.Center };
-        meter.Children.Add(ring = new Ring(score, Fade(A, B), Brush(light ? "#c7d7e8" : "#35455d")));
-        scoreLabel = Txt(ids.Length == 0 ? "—" : score.ToString(), 39, Ink, true);
-        scoreLabel.Foreground = Fade(A, B);
-        scoreLabel.HorizontalAlignment = H.Center;
-        var small = Txt(L("из 100", "of 100"), 12, Muted);
-        small.HorizontalAlignment = H.Center;
-        var digits = Stack(0, scoreLabel, small);
-        digits.HorizontalAlignment = H.Center;
-        digits.VerticalAlignment = V.Center;
-        meter.Children.Add(digits);
         var included = new List<string>();
         if (ids.Contains("gaming.mode"))
             included.Add(L("игровой режим", "Game Mode"));
         if (ids.Contains("privacy.ads"))
-            included.Add(L("без рекламного ID", "no advertising ID"));
+            included.Add(L("без рекламного ID", "no ad ID"));
         if (ids.Any(i => i.StartsWith("privacy.tips")))
-            included.Add(L("без советов Windows", "no Windows tips"));
-        string summary = string.Join(", ", included);
+            included.Add(L("без подсказок", "no tips"));
+        string summary = string.Join(" · ", included);
         if (summary.Length > 0)
-            summary = char.ToUpper(summary[0]) + summary[1..] + ".";
-        var info = Stack(7, Txt(L("Индекс оптимизации", "Optimization score"), 21, Ink, true, true), Hint(ids.Length == 0 ? L("Нет доступных рекомендаций", "No available recommendations") : summary));
-        info.VerticalAlignment = V.Center;
-        var hero = new Grid { MinHeight = 178 };
-        var lines = Fade(A, B);
-        lines.GradientStops.Insert(0, new(Color.Parse("#00" + A[1..]), 0));
-        lines.GradientStops[1] = new(Color.Parse(A), .55);
-        hero.Children.Add(new Wave(lines));
+            summary = char.ToUpper(summary[0]) + summary[1..];
         var quick = Btn(QuickLabel, () => Quick(ids), true, 21);
         quick.IsEnabled = ready && ids.Length > 0 && count < ids.Length;
         if (ids.Length > 0 && count == ids.Length)
@@ -468,83 +498,88 @@ public partial class Shell : Window
                 quick.IsEnabled = false;
             }
         }
-        hero.Children.Add(Margin(GridOf("160,*,Auto", meter, Margin(info, 14, 0, 20), quick), 18, 18, 30, 18));
-        var art = new Grid();
-        if (cfg.Theme != 5)
-            art.Children.Add(new Shimmer(A, B, cfg.Motion, light) { Opacity = .71, IsHitTestVisible = false });
-        art.Children.Add(hero);
-        Add(Card(art, 0, Brush(light ? "#f2f6ff" : cfg.Theme == 5 ? "#000000" : "#111424")));
-        Control Tile(int i, string name, string value, string sub, string color) => Card(Stack(12, Row(9, Glyph(i, color), Txt(name, 13, Muted, true)), Stack(6, Txt(value, 16, Ink, true), Txt(sub, 12, Muted))), 17);
-        var cpu = pc?.Cpu.Replace("AMD ", "").Replace("Intel(R) ", "").Split(" CPU")[0] ?? "—";
-        var cards = GridOf("*,*,*,*", Tile(18, L("Процессор", "Processor"), cpu, L($"Потоков  {Environment.ProcessorCount}", $"Threads  {Environment.ProcessorCount}"), A), Tile(19, L("Видеокарта", "Graphics"), pc?.Gpu.Replace("NVIDIA ", "") ?? "—", L("Видеоадаптер", "Display adapter"), A), Tile(15, L("Оперативная память", "Memory"), pc == null ? "—" : $"{pc.Total / 1073741824d:F1} GB", pc == null ? "—" : $"{pc.Free / 1073741824d:F1} GB " + L("свободно", "free"), B), Tile(20, L("Накопитель", "Storage"), pc?.Disk ?? "—", L("Модель диска", "Drive model"), B));
-        cards.ColumnSpacing = 14;
-        Add(cards);
-        Add(GridOf("*,Auto", Head(L("Быстрый доступ", "Shortcuts")), Btn(L("Все параметры Windows", "Windows settings"), () => Go(2), false, 14)));
+        bool complete = ids.Length > 0 && count == ids.Length;
+        var progress = Row(5);
+        foreach (var check in checks.OrderByDescending(c => c.state == "Active"))
+        {
+            progress.Children.Add(new Border { Width = 21, Height = 4, CornerRadius = new(1), Background = Brush(check.state == "Active" ? A : light ? "#b2bccb" : "#393e47") });
+        }
+        var caption = Row(14, progress, Txt(L($"Применено {count} из {ids.Length}", $"{count} of {ids.Length} applied"), 13, Muted));
+        var title = Txt(complete ? L("Система настроена", "System configured") : L("Настройка Windows", "Windows setup"), 36, Ink, true, true);
+        var details = Txt(ids.Length == 0 ? L("Нет доступных рекомендаций", "No available recommendations") : summary, 15, Muted, false, true);
+        details.LineHeight = 23;
+        quick.MinHeight = 46;
+        quick.Padding = new(22, 11);
+        var text = Stack(10, caption, Margin(title, 0, 10), details, Margin(quick, 0, 16));
+        text.VerticalAlignment = V.Center;
+        var hero = new Grid { MinHeight = 316, ClipToBounds = true };
+        var mask = new LinearGradientBrush
+        {
+            StartPoint = new(0, 0, RelativeUnit.Relative),
+            EndPoint = new(1, 0, RelativeUnit.Relative),
+            GradientStops = [new(Colors.Transparent, .47), new(Colors.Black, .61)]
+        };
+        hero.Children.Add(new Circuit(A, B, light, paths) { IsHitTestVisible = false, OpacityMask = mask });
+        hero.Children.Add(GridOf("52*,48*", text, Space(0)));
+        Add(hero, Divider());
+        var all = Link(L("Все настройки", "All settings"), () => Go(2));
+        all.Content = Row(9, Txt(L("Все настройки", "All settings"), 14, Muted), Glyph(26, Muted, 12));
+        var shortcuts = Stack(0, Margin(GridOf("*,Auto", Head(L("Быстрый доступ", "Shortcuts")), all), 0, 0, 0, 10));
         foreach (var item in Manual.Take(3))
-            Add(ChoiceCard(item, true));
-    }
-}
-class Pattern(IBrush brush) : Control
-{
-    public override void Render(DrawingContext dc)
-    {
-        for (double x = 9; x < Bounds.Width; x += 16)
-            for (double y = 8; y < Bounds.Height; y += 16)
-                dc.DrawEllipse(brush, null, new(x, y), 1, 1);
-    }
-}
-class Chart(List<double> data, IBrush brush) : Control
-{
-    public override void Render(DrawingContext dc)
-    {
-        Point P(int i) => new(i * Bounds.Width / Math.Max(1, data.Count - 1), Bounds.Height * (1 - data[i]));
-        for (int i = 1; i < data.Count; i++)
-            dc.DrawLine(new Pen(brush, 1.8), P(i - 1), P(i));
-    }
-}
-class Ring(int score, IBrush brush, IBrush track) : Control
-{
-    public int Value { get; set; } = score;
-    public override void Render(DrawingContext dc)
-    {
-        var score = Value;
-        var p = new Point(63, 63);
-        dc.DrawEllipse(null, new Pen(track, 9), p, 58, 58);
-        Point P(double a, double r) => new(63 + r * Math.Cos(a + .75 * Math.PI), 63 + r * Math.Sin(a + .75 * Math.PI));
-        for (int i = 0; i < 60; i++)
-            dc.DrawLine(new Pen(track, 1.5), P(i * Math.PI / 30, 48), P(i * Math.PI / 30, 50));
-        if (score == 0)
-            return;
-        var geo = new StreamGeometry();
-        using (var ctx = geo.Open())
+            shortcuts.Children.Add(ChoiceCard(item, true));
+        var hardware = Stack(0, Margin(GridOf("*,Auto", Head(L("Компьютер", "Computer")), Tool(26, Titles[10], () => Go(10))), 0, 0, 0, 10));
+        void Part(int icon, string name, string? value)
         {
-            ctx.BeginFigure(P(0, 58), false);
-            for (int i = 1; i <= score * 3; i++)
-                ctx.LineTo(P(i * Math.PI / 150, 58));
-            ctx.EndFigure(false);
+            var label = Txt(value ?? "…", 14, Ink);
+            if (value != null)
+                ToolTip.SetTip(label, value);
+            var row = GridOf("32,132,*", Glyph(icon, Muted, 16), Txt(name, 13, Muted), label);
+            hardware.Children.Add(new Border { MinHeight = 59, Child = row, BorderThickness = new(0, 1, 0, 0), BorderBrush = Brush(Line) });
         }
-        dc.DrawGeometry(null, new Pen(brush, 9, lineCap: PenLineCap.Round), geo);
+        Part(18, L("Процессор", "Processor"), pc?.Cpu.Replace("AMD ", "").Replace("Intel(R) ", "").Split(" CPU")[0]);
+        Part(19, L("Видеокарта", "Graphics"), pc?.Gpu.Replace("NVIDIA ", ""));
+        Part(15, L("Память", "Memory"), pc == null ? null : $"{pc.Total / 1073741824d:F1} " + L("ГБ", "GB"));
+        Part(20, L("Накопитель", "Storage"), pc?.Disk);
+        var columns = GridOf("55*,1,45*", Margin(shortcuts, 0, 0, 36), Divider(true), Margin(hardware, 36));
+        void Fit(Size viewportSize)
+        {
+            bool compact = viewportSize.Height < 655;
+            var pad = viewportSize.Width < 1100 ? 34 : 48;
+            text.Margin = new Thickness(pad, compact ? 12 : 30, 0, compact ? 12 : 30);
+            title.FontSize = viewportSize.Width < 1100 ? 31 : 36;
+            hero.MinHeight = Math.Clamp(viewportSize.Height - 335, 235, 316);
+            columns.Margin = new Thickness(pad, compact ? 19 : 33, pad, compact ? 10 : 24);
+        }
+        Fit(viewport.Bounds.Size);
+        viewport.SizeChanged += (_, ev) => Fit(ev.NewSize);
+        Add(columns);
     }
 }
-class Wave(IBrush brush) : Control
+class Chart(List<double> data, IBrush brush, IBrush line) : Control
 {
     public override void Render(DrawingContext dc)
     {
-        using var opacity = dc.PushOpacity(.23);
         double w = Bounds.Width, h = Bounds.Height;
-        Point P(double x, double y) => new(w * (x - 239) / 947, h * (y - 159) / 188);
-        for (int i = 0; i < 23; i++)
+        for (int i = 0; i <= 4; i++)
+            dc.DrawLine(new Pen(line, 1), new(0, h * i / 4), new(w, h * i / 4));
+        for (int i = 0; i <= 11; i++)
+            dc.DrawLine(new Pen(line, 1), new(w * i / 11, 0), new(w * i / 11, h));
+        Point P(int i) => new(w * (1 - (data.Count - 1 - i) / 55.0), h * (1 - data[i]));
+        if (data.Count == 0)
+            return;
+        var shape = new StreamGeometry();
+        using (var path = shape.Open())
         {
-            double k = i / 22.0;
-            var g = new StreamGeometry();
-            using (var ctx = g.Open())
-            {
-                ctx.BeginFigure(P(556, 310 + 34 * k), false);
-                ctx.CubicBezierTo(P(754, 273 + 86 * k), P(862, 386 - 48 * k), P(1040, 302 + 10 * k));
-                ctx.CubicBezierTo(P(1099, 255 + 81 * k), P(1121, 246 + 16 * k), P(1186, 213 + 32 * k));
-                ctx.EndFigure(false);
-            }
-            dc.DrawGeometry(null, new Pen(brush, .8), g);
+            path.BeginFigure(new(P(0).X, h), true);
+            for (int i = 0; i < data.Count; i++)
+                path.LineTo(P(i));
+            path.LineTo(new(w, h));
+            path.EndFigure(true);
         }
+        using (dc.PushOpacity(.12))
+            dc.DrawGeometry(brush, null, shape);
+        for (int i = 1; i < data.Count; i++)
+            dc.DrawLine(new Pen(brush, 2), P(i - 1), P(i));
+        dc.DrawEllipse(brush, null, P(data.Count - 1), 3, 3);
     }
 }

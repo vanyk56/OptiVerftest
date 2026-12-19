@@ -73,7 +73,7 @@ public record Transaction(string Id, string Name, DateTimeOffset Started, List<C
             Checksum = null
         }))));
     public string User { get; init; } = Environment.UserName;
-    public string Version { get; init; } = "0.2.0";
+    public string Version { get; init; } = "0.3.0";
 }
 public class Engine
 {
